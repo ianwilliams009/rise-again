@@ -14,7 +14,7 @@
 // Nothing personal ever passes through here: the app sends no requests with
 // answers, names or numbers.
 
-const VERSION = "v2";
+const VERSION = "v3";
 const CACHE = `build-back-${VERSION}`;
 
 const PRECACHE = [
@@ -23,6 +23,7 @@ const PRECACHE = [
   "styles.css",
   "manifest.webmanifest",
   "icon.svg",
+  "dbj-logo.jpg",
   "src/app.js",
   "src/answers.js",
   "src/dom.js",

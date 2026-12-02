@@ -36,6 +36,12 @@ export function homeScreen(ctx) {
 
   const parts = [hero];
 
+  if (l.dbj) {
+    parts.push(h("section", { class: "dbj-strip" },
+      h("img", { src: l.dbj.logo, alt: tr.text(l.dbj.logo_alt), width: 72, height: 72 }),
+      h("p", { class: "small" }, tr.text(l.dbj.text))));
+  }
+
   if (l.hurricane) {
     parts.push(h("section", { class: "callout" },
       h("div", { class: "note" },

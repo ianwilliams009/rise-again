@@ -19,6 +19,12 @@
         "No name needed",
         "Works offline"
       ],
+      "dbj": {
+        "logo": "dbj-logo.jpg",
+        "logo_alt": "Development Bank of Jamaica",
+        "text": "A guide to financing from the Development Bank of Jamaica and its partner lenders. The lender makes every decision.",
+        "note": "Use of the DBJ logo to be confirmed with DBJ."
+      },
       "hurricane": {
         "heading": "Hit by Hurricane Melissa?",
         "body": "Recovery loans and a government grant may be available. Tell us in the first question and we check those first."

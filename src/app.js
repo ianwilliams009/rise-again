@@ -245,7 +245,7 @@ async function start() {
 // Keep the splash up long enough to be seen (it is drawn before any script
 // runs), then fade it. Opening again from the cache is near-instant, so the
 // minimum keeps the brand moment without slowing a weak-signal first load.
-const SPLASH_MIN_MS = 900;
+const SPLASH_MIN_MS = 1800;
 
 function hideSplash() {
   const splash = document.getElementById("splash");
@@ -254,7 +254,7 @@ function hideSplash() {
   setTimeout(() => {
     splash.classList.add("splash-out");
     splash.addEventListener("transitionend", () => splash.remove(), { once: true });
-    setTimeout(() => splash.remove(), 600); // in case transitions are off
+    setTimeout(() => splash.remove(), 1200); // in case transitions are off
   }, wait);
 }
 
