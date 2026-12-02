@@ -21,6 +21,10 @@ const state = {
   subOpen: false, // the "Other" sub-list is showing
   parish: null, // chosen on the result screen to filter lenders
   ticks: new Set(), // Get formal checklist items ticked
+  // Optional name and phone, typed after the result, used only to fill in
+  // lender emails. Memory only: never stored, never sent by the app.
+  contact: null,
+  contactDecided: false, // filled in or skipped, so later Email taps go straight through
 };
 
 function show(...nodes) {
@@ -76,6 +80,8 @@ function startAgain() {
   state.selections = {};
   state.parish = null;
   state.ticks = new Set();
+  state.contact = null;
+  state.contactDecided = false;
   go("welcome", 0);
 }
 

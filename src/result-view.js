@@ -6,7 +6,7 @@ import { h, external } from "./dom.js";
 import { allPass } from "./matcher.js";
 import {
   programmeById, alsoById, partnersFor, documentsFor, termsFor, getFormalExtras, shareText, whatsappLink,
-  emailDraft, mailtoLink,
+  emailDraft, mailtoLink, cleanContact,
 } from "./result.js";
 
 /**
@@ -178,6 +178,7 @@ const SECTIONS = {
 
     const lenders = h("div", { id: "lenders" });
     const fill = () => lenders.replaceChildren(...lenderGroups(ctx));
+    ctx.refreshLenders = fill;
     fill();
 
     const select = h("select", {
@@ -246,22 +247,36 @@ function lenderGroups(ctx) {
   if (state.parish && !groups.some((g) => g.partners.some((p) => p.local))) {
     out.push(h("p", { class: "small muted" }, tr.ui("where_no_lenders")));
   }
-  if (groups.length) out.push(h("p", { class: "small muted" }, tr.ui("where_email_note")));
+  if (groups.length) {
+    out.push(h("p", { class: "small muted" }, tr.ui("where_email_note")));
+    const summary = contactSummary(ctx);
+    if (summary) out.push(summary);
+  }
+  const draftFor = (p) => emailDraft(settings, {
+    result: r, selections: state.selections, partner: { name: p.name, email: emailOf[p.id] }, contact: state.contact, tr,
+  });
   groups.forEach((g, i) => {
     out.push(h("details", { class: "card lenders", open: i === 0 },
       h("summary", {}, tr.ui(`where_lender_kind_${g.kind}`), " ",
         h("span", { class: "muted small" }, tr.ui("where_count", { n: g.partners.length }))),
       h("ul", { class: "lender-list" }, g.partners.map((p) => {
-        const draft = emailDraft(settings, {
-          result: r, selections: state.selections, partner: { name: p.name, email: emailOf[p.id] }, tr,
-        });
+        const draft = draftFor(p);
         return h("li", {},
           h("span", { class: "lender-name" },
             p.name,
             p.local ? h("span", { class: "tag" }, tr.ui("where_local")) : null,
             p.confirmed ? h("span", { class: "tag" }, tr.ui("where_listed")) : null),
-          h("a", { class: "email-link", href: mailtoLink(draft), "aria-label": tr.ui("where_email_label", { lender: p.name }) },
-            tr.ui("where_email")));
+          h("a", {
+            class: "email-link",
+            href: mailtoLink(draft),
+            "aria-label": tr.ui("where_email_label", { lender: p.name }),
+            onclick: (e) => {
+              // First Email tap: offer to fill in name and phone, then open the draft.
+              if (state.contactDecided) return;
+              e.preventDefault();
+              openContactSheet(ctx, () => { window.location.href = mailtoLink(draftFor(p)); });
+            },
+          }, tr.ui("where_email")));
       })),
     ));
   });
@@ -353,4 +368,81 @@ function actions(ctx) {
       : null,
     h("button", { class: "secondary", onclick: onStartAgain }, tr.ui("nav_start_again")),
   );
+}
+
+// ---------------------------------------------------------------------------
+// Optional name and phone for lender emails
+// Held in state.contact (memory only). Never stored, never sent by the app,
+// never in the WhatsApp text. Used only to fill in the email draft.
+// ---------------------------------------------------------------------------
+
+/** One line above the lenders once the person has filled in or skipped. */
+function contactSummary(ctx) {
+  const { tr, state } = ctx;
+  if (!state.contactDecided) return null;
+  const c = state.contact;
+  const details = [c?.name, c?.phone].filter(Boolean).join(", ");
+  const change = h("button", { class: "link inline", onclick: () => openContactSheet(ctx) },
+    details ? tr.ui("contact_edit") : tr.ui("contact_add"));
+  return details
+    ? h("p", { class: "small contact-summary" }, tr.ui("contact_using", { details }), " ", change)
+    : h("p", { class: "small contact-summary" }, change);
+}
+
+/**
+ * A sheet asking for name and phone, both optional. "Fill in my email" or
+ * "Skip" records the choice and calls onDone (which opens the draft).
+ * Closing it any other way (Esc, back) does nothing.
+ */
+function openContactSheet(ctx, onDone) {
+  const { tr, state } = ctx;
+  const nameInput = h("input", {
+    id: "contact-name", type: "text", autocomplete: "name", maxlength: 80,
+    autocapitalize: "words", enterkeyhint: "next",
+  });
+  const phoneInput = h("input", {
+    id: "contact-phone", type: "tel", autocomplete: "tel", inputmode: "tel", maxlength: 24, enterkeyhint: "done",
+  });
+  nameInput.value = state.contact?.name ?? "";
+  phoneInput.value = state.contact?.phone ?? "";
+
+  const finish = (contact) => {
+    state.contact = contact;
+    state.contactDecided = true;
+    close();
+    ctx.refreshLenders?.();
+    onDone?.();
+  };
+
+  const form = h("form", {
+    onsubmit: (e) => {
+      e.preventDefault();
+      const c = cleanContact({ name: nameInput.value, phone: phoneInput.value });
+      finish(c.name || c.phone ? c : null);
+    },
+  },
+  h("h2", { id: "contact-title" }, tr.ui("contact_heading")),
+  h("p", {}, tr.ui("contact_intro")),
+  h("label", { for: "contact-name", class: "label" }, tr.ui("contact_name")),
+  nameInput,
+  h("label", { for: "contact-phone", class: "label" }, tr.ui("contact_phone")),
+  phoneInput,
+  h("p", { class: "small muted" }, tr.ui("contact_privacy")),
+  h("div", { class: "actions" },
+    h("button", { type: "submit", class: "primary" }, tr.ui("contact_fill")),
+    h("button", { type: "button", class: "secondary", onclick: () => finish(null) }, tr.ui("contact_skip")),
+  ));
+
+  const dialog = h("dialog", { class: "sheet", "aria-labelledby": "contact-title" }, form);
+  // Remove the sheet, and what was typed into it, from the page when it closes.
+  dialog.addEventListener("close", () => dialog.remove());
+  function close() {
+    if (dialog.open && typeof dialog.close === "function") dialog.close();
+    else dialog.remove();
+  }
+
+  document.body.append(dialog);
+  if (typeof dialog.showModal === "function") dialog.showModal();
+  else dialog.setAttribute("open", "");
+  nameInput.focus();
 }

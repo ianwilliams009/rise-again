@@ -192,3 +192,20 @@ a.primary { display: flex; align-items: center; justify-content: center; text-de
   border: 2px solid var(--brand); border-radius: 10px;
   font-weight: 700; text-decoration: none; color: var(--brand); background: var(--surface);
 }
+
+/* Optional name and phone sheet */
+.sheet {
+  width: min(32rem, calc(100% - 24px)); max-height: calc(100dvh - 24px);
+  margin: auto auto 12px; padding: 20px 16px max(16px, env(safe-area-inset-bottom));
+  border: 0; border-radius: 16px; background: var(--surface); color: var(--text);
+}
+.sheet::backdrop { background: rgb(0 0 0 / 0.45); }
+.sheet input {
+  width: 100%; min-height: 52px; padding: 10px 12px; margin-bottom: 6px;
+  font: inherit; color: var(--text); background: var(--bg);
+  border: 2px solid var(--line); border-radius: var(--radius);
+}
+.sheet input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.sheet .actions { margin-top: 8px; }
+.link.inline { min-height: 0; padding: 0; }
+.contact-summary { margin-bottom: 10px; }

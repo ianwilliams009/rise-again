@@ -117,17 +117,32 @@ export function choiceLabel(settings, questionId, chosen, tr) {
 }
 
 /**
+ * Tidy the optional name and phone before they go into a draft: one line
+ * each (no line breaks that could add lines to the email), trimmed, and
+ * capped in length. Phone keeps only digits, spaces and + - ( ).
+ */
+export function cleanContact(contact) {
+  const line = (s, max) => String(s ?? "").replace(/\s+/g, " ").trim().slice(0, max);
+  return {
+    name: line(contact?.name, 80),
+    phone: line(String(contact?.phone ?? "").replace(/[^\d+\-() ]/g, ""), 24),
+  };
+}
+
+/**
  * The email draft for one lender, from result_screen.email_draft.
  * Includes the person's tapped answers (as option labels) so the lender has
- * context, and blank Name and Phone lines for the person to fill in
- * themselves. The app never sees what they type.
+ * context. contact ({ name, phone }) is optional: typed by the person after
+ * the result, held in memory only, and used only here. Without it the Name
+ * and Phone lines stay blank for the person to fill in.
  * partner: { name, email } from partners.list. A null email leaves To blank.
  */
-export function emailDraft(settings, { result, selections = {}, partner, tr }) {
+export function emailDraft(settings, { result, selections = {}, partner, contact = null, tr }) {
   const d = settings.result_screen.email_draft;
   const best = result.best_match;
   const programme = tr.text(best.name);
-  const vars = { programme, lender: partner.name };
+  const { name, phone } = cleanContact(contact);
+  const vars = { programme, lender: partner.name, name, phone };
 
   const about = Object.entries(d.fields ?? {})
     .map(([qid, label]) => [tr.text(label), choiceLabel(settings, qid, selections[qid], tr)])
@@ -143,7 +158,7 @@ export function emailDraft(settings, { result, selections = {}, partner, tr }) {
     ...(docs.length ? ["", tr.text(d.documents_heading), ...docs] : []),
     "",
     tr.text(d.contact_heading),
-    ...(d.contact_lines ?? []).map((l) => tr.text(l)),
+    ...(d.contact_lines ?? []).map((l) => tr.text(l, vars)),
     "",
     tr.text(d.closing),
   ].join("\n");

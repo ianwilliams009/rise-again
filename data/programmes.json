@@ -1303,8 +1303,8 @@
       "documents_heading": "I can bring:",
       "contact_heading": "Please contact me:",
       "contact_lines": [
-        "Name: ",
-        "Phone: "
+        "Name: {name}",
+        "Phone: {phone}"
       ],
       "closing": "Thank you.",
       "note": "The person sends this from their own email app, to one lender at a time. The app sends and keeps nothing. Keep the may-be-eligible wording."

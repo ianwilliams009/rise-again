@@ -170,3 +170,34 @@ describe("email a lender", () => {
     for (const p of settings.partners.list) assert.ok("email" in p, p.id);
   });
 });
+
+describe("name and phone in the email (optional, never stored)", () => {
+  const result = match(settings, tc("marcia"));
+  const partner = { name: "Test Credit Union", email: null };
+
+  test("typed details fill the Name and Phone lines", async () => {
+    const { emailDraft } = await import("../src/result.js");
+    // Made-up person only.
+    const d = emailDraft(settings, { result, partner, tr, contact: { name: "Marcia Test", phone: "876-555-0100" } });
+    assert.match(d.body, /\nName: Marcia Test\nPhone: 876-555-0100\n/);
+  });
+
+  test("skipping leaves the lines blank", async () => {
+    const { emailDraft } = await import("../src/result.js");
+    assert.match(emailDraft(settings, { result, partner, tr }).body, /\nName: \nPhone: \n/);
+    assert.match(emailDraft(settings, { result, partner, tr, contact: { name: "", phone: "" } }).body, /\nName: \nPhone: \n/);
+  });
+
+  test("details are tidied to one line each", async () => {
+    const { cleanContact } = await import("../src/result.js");
+    assert.deepEqual(cleanContact({ name: "  Marcia \n Bcc: x@y.com ", phone: "+1 (876) 555-0100 ext" }),
+      { name: "Marcia Bcc: x@y.com", phone: "+1 (876) 555-0100" });
+    assert.equal(cleanContact({ name: "a".repeat(200) }).name.length, 80);
+    assert.deepEqual(cleanContact(null), { name: "", phone: "" });
+  });
+
+  test("the WhatsApp text never includes them", () => {
+    // shareText has no contact input at all; this guards against adding one.
+    assert.equal(shareText.length, 3);
+  });
+});
