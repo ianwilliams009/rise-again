@@ -1,5 +1,5 @@
 // The home screen (landing page). All words come from the data files:
-// settings.meta.welcome and settings.meta.landing (per country), the
+// settings.meta.welcome (heading, points, button) and settings.meta.landing, the
 // programme list and how_it_works, and data/ui.json for interface text.
 
 import { h } from "./dom.js";
@@ -26,9 +26,9 @@ export function homeScreen(ctx) {
       h("span", {}, tr.ui("app_name"))),
     meta.tagline ? h("p", { class: "hero-tagline" }, tr.text(meta.tagline)) : null,
     h("h1", {}, tr.text(w.heading)),
-    h("p", { class: "hero-body" }, tr.text(w.body)),
-    (l.facts ?? []).length
-      ? h("ul", { class: "facts" }, l.facts.map((f) => h("li", {}, tr.text(f))))
+    w.body ? h("p", { class: "hero-body" }, tr.text(w.body)) : null,
+    (w.points ?? []).length
+      ? h("ul", { class: "facts" }, w.points.map((f) => h("li", {}, tr.text(f))))
       : null,
     heroStart,
     installButton(ctx),

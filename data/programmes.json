@@ -9,16 +9,17 @@
     "disclaimer": "This is a guide, not an approval. Confirm details with your lender or DBJ.",
     "version": "1.0 (final for Impact Lab build)",
     "welcome": {
-      "heading": "Find financing for your business.",
-      "body": "Six short questions. About two minutes. No name needed. Your answers are not saved unless you ask us to pass them on.",
+      "heading": "Find financing to start, recover, rebuild and grow your business.",
+      "points": [
+        "Six quick questions. Just tap.",
+        "About two minutes.",
+        "No name needed.",
+        "Your answers stay on your phone. Nothing is saved.",
+        "Works offline once loaded."
+      ],
       "button": "Start"
     },
     "landing": {
-      "facts": [
-        "About two minutes",
-        "No name needed",
-        "Works offline"
-      ],
       "dbj": {
         "logo": "dbj-logo.jpg",
         "logo_alt": "Development Bank of Jamaica",
