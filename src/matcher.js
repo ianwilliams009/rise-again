@@ -61,7 +61,9 @@ export function assessProgramme(programme, answers) {
   const checks = [];
   for (const cond of programme.eligibility ?? []) {
     if (evaluateCondition(cond, answers)) {
-      if (cond.label) met.push(cond.label);
+      // Soft labels are cautions ("Start-ups are generally not targeted"),
+      // shown only when they fail, never as a reason a programme fits.
+      if (cond.label && !cond.soft) met.push(cond.label);
     } else if (cond.soft) {
       checks.push(cond.label ?? cond.field);
     } else {

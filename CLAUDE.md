@@ -6,6 +6,7 @@ Key files:
 - `data/programmes.json`: every programme, rule, question, partner and piece of result text. It is the single source of truth.
 - `data/ui.json`: interface text (buttons, headings, status messages) that is the same in every country.
 - `index.html`, `styles.css`, `src/app.js`: the app. Plain HTML, CSS and JavaScript modules, no framework and no build step.
+- `src/result.js`: what the result screen shows (lenders by channel, kind and parish; documents; terms; share text), as pure tested functions. `src/result-view.js`: draws it, section by section in the order of `result_screen.sections`. `src/dom.js`: the `h()` element helper.
 - `src/matcher.js`: the deterministic matcher. `src/answers.js`: turns tapped options into matcher answers, using each question's `answer_field`, `sets` and `default_sets`. `src/t.js`: text helpers (`t`, `createTranslator`, `formatJMD`).
 - `tests/`: run with `npm test` (Node's built-in runner, no dependencies).
 - `npm start`: local server on http://localhost:8080 (`scripts/serve.js`).
@@ -17,6 +18,7 @@ Key files:
 - Always say "you may be eligible". Never say "you qualify", "approved", "guaranteed" or anything similar.
 - A lender makes every credit decision. Every result screen shows the reminder: "This is a guide, not an approval. The lender makes the decision."
 - Items with `verified: false` show the badge "To be confirmed with DBJ".
+- Show a rate only from `terms.interest_display`; `interest_note` is for the team. A programme without `interest_display` shows no rate.
 - Do not show the M5 minimum loan size until DBJ confirms it. Use 8% fixed for M5, stated as applying to the Refinance and Reboot tracks only.
 
 ### Programme rules come from the JSON
@@ -39,6 +41,8 @@ Key files:
 - Never ask for anything in `personal_data.never_ask` (TRN, ID number, date of birth, home address, bank details, income or credit score).
 - The features under `personal_data` (contact step, demographics, anonymous insights) stay off by default. The finder must work fully with them off.
 - Use made-up (synthetic) data only, in demos, tests and screenshots. Never store real personal data.
+- Contacting a lender is always done by the person, one lender at a time: Send to WhatsApp and Email open a draft in their own app, and they tap send. The app never sends anything, never BCCs several lenders, and never auto-sends leads. Real referrals wait for the contact step in `personal_data.optional_contact_step` and its conditions.
+- Lender email addresses live in `partners.list[].email`, `null` until DBJ confirms them; with `null`, the draft opens with To blank.
 
 ### Phone-first and weak signal
 - Design for a small phone screen first: large tap targets, one question per screen, short plain sentences.

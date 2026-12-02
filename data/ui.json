@@ -38,6 +38,13 @@
     "result_heads_up": "Good to know",
     "result_sources": "Where this information comes from",
     "result_last_checked": "Last checked {date}",
+    "result_terms": "Key terms",
+    "result_how_it_works": "How it works",
+    "result_suggested": "You could also ask about",
+    "result_checked_against": "Checked against: {what}",
+
+    "action_share": "Send to WhatsApp",
+    "action_find_partner": "Find a partner near me",
 
     "status_possible": "You may be eligible. Check these with the lender:",
     "status_needs_registration": "Once your business is registered",
@@ -65,11 +72,18 @@
     "where_lender_kind_credit_union": "Credit unions",
     "where_lender_kind_microfinance": "Microfinance lenders",
     "where_no_lenders": "We do not have lenders listed for this parish yet. Any lender below may still be able to help.",
+    "where_listed": "Listed for this programme",
+    "where_local": "In your parish",
+    "where_count": "{n} lenders",
+    "where_email": "Email",
+    "where_email_label": "Email {lender}",
+    "where_email_note": "Email opens a draft in your own email app. Add the lender's email address if it is not filled in, add your name and phone number, then send it yourself. We do not send or keep anything.",
 
     "get_formal_tick": "Done",
     "get_formal_where": "Where: {place}",
     "get_formal_optional": "Optional",
     "get_formal_see_options": "See what may fit",
+    "get_formal_progress": "{done} of {total} done",
 
     "no_match_heading": "Next steps",
     "no_match_contact": "Contact DBJ",

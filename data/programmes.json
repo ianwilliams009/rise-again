@@ -360,6 +360,7 @@
         "min_loan_jmd": null,
         "interest_rate_pct": 8,
         "interest_note": "8% fixed for Refinance and Reboot. Rebuild rate not published. Use this figure in all materials.",
+        "interest_display": "8% fixed on the Refinance and Reboot tracks",
         "max_tenure_years": 10,
         "collateral_support_pct": 80,
         "min_loan_note": "VERIFY. Launch reports gave a J$20M to J$50M range. Do not show a minimum to users until DBJ confirms."
@@ -497,6 +498,7 @@
         "financing_pct_of_project": 90,
         "interest_rate_pct": 8,
         "interest_note": "Fixed for five years.",
+        "interest_display": "8%, fixed for five years",
         "max_tenure_years": 10,
         "moratorium_months": 12,
         "moratorium_note": "Principal only.",
@@ -900,6 +902,7 @@
   ],
   "partners": {
     "note": "From an older DBJ page. Confirm the current list and which partner offers which programme. 'parishes' is empty where branch locations are unknown; an empty list with island_wide null means 'show to everyone'.",
+    "email_note": "email: the lender business-loans address to pre-fill the Email draft. null until DBJ confirms it; the person then types the address in their own email app.",
     "source": "https://dbankjm.com/loans-through-approved-financial-institutions-afis/",
     "list": [
       {
@@ -907,6 +910,7 @@
         "name": "CIBC First Caribbean",
         "channel": "afi",
         "kind": "bank",
+        "email": null,
         "programmes_confirmed": [],
         "parishes": [],
         "island_wide": null,
@@ -917,6 +921,7 @@
         "name": "First Global Bank",
         "channel": "afi",
         "kind": "bank",
+        "email": null,
         "programmes_confirmed": [
           "orbit"
         ],
@@ -929,6 +934,7 @@
         "name": "JMMB",
         "channel": "afi",
         "kind": "bank",
+        "email": null,
         "programmes_confirmed": [
           "m5_recovery",
           "orbit"
@@ -942,6 +948,7 @@
         "name": "JN Bank",
         "channel": "afi",
         "kind": "bank",
+        "email": null,
         "programmes_confirmed": [
           "m5_recovery",
           "orbit"
@@ -955,6 +962,7 @@
         "name": "National Commercial Bank (NCB)",
         "channel": "afi",
         "kind": "bank",
+        "email": null,
         "programmes_confirmed": [],
         "parishes": [],
         "island_wide": null,
@@ -965,6 +973,7 @@
         "name": "Sagicor Bank",
         "channel": "afi",
         "kind": "bank",
+        "email": null,
         "programmes_confirmed": [],
         "parishes": [],
         "island_wide": null,
@@ -975,6 +984,7 @@
         "name": "Scotiabank Jamaica",
         "channel": "afi",
         "kind": "bank",
+        "email": null,
         "programmes_confirmed": [],
         "parishes": [],
         "island_wide": null,
@@ -985,6 +995,7 @@
         "name": "VMBS",
         "channel": "afi",
         "kind": "bank",
+        "email": null,
         "programmes_confirmed": [],
         "parishes": [],
         "island_wide": null,
@@ -995,6 +1006,7 @@
         "name": "EXIM Bank Jamaica",
         "channel": "afi",
         "kind": "bank",
+        "email": null,
         "programmes_confirmed": [],
         "parishes": [],
         "island_wide": null,
@@ -1005,6 +1017,7 @@
         "name": "National People's Cooperative Bank",
         "channel": "afi",
         "kind": "bank",
+        "email": null,
         "programmes_confirmed": [],
         "parishes": [],
         "island_wide": null,
@@ -1015,6 +1028,7 @@
         "name": "COK Sodality Cooperative Credit Union",
         "channel": "afi",
         "kind": "credit_union",
+        "email": null,
         "programmes_confirmed": [],
         "parishes": [],
         "island_wide": null,
@@ -1025,6 +1039,7 @@
         "name": "First Heritage Cooperative Credit Union",
         "channel": "afi+mfi",
         "kind": "credit_union",
+        "email": null,
         "programmes_confirmed": [],
         "parishes": [],
         "island_wide": null,
@@ -1035,6 +1050,7 @@
         "name": "JDF Cooperative Credit Union",
         "channel": "afi",
         "kind": "credit_union",
+        "email": null,
         "programmes_confirmed": [],
         "parishes": [],
         "island_wide": null,
@@ -1045,6 +1061,7 @@
         "name": "NCB Cooperative Credit Union",
         "channel": "afi",
         "kind": "credit_union",
+        "email": null,
         "programmes_confirmed": [],
         "parishes": [],
         "island_wide": null,
@@ -1055,6 +1072,7 @@
         "name": "Palisadoes Cooperative Credit Union",
         "channel": "afi",
         "kind": "credit_union",
+        "email": null,
         "programmes_confirmed": [],
         "parishes": [],
         "island_wide": null,
@@ -1065,6 +1083,7 @@
         "name": "Access Financial Services",
         "channel": "mfi",
         "kind": "microfinance",
+        "email": null,
         "programmes_confirmed": [],
         "parishes": [],
         "island_wide": null,
@@ -1075,6 +1094,7 @@
         "name": "JN Small Business Loans",
         "channel": "mfi",
         "kind": "microfinance",
+        "email": null,
         "programmes_confirmed": [],
         "parishes": [],
         "island_wide": null,
@@ -1085,6 +1105,7 @@
         "name": "Micro Credit",
         "channel": "mfi",
         "kind": "microfinance",
+        "email": null,
         "programmes_confirmed": [],
         "parishes": [],
         "island_wide": null,
@@ -1095,6 +1116,7 @@
         "name": "St. Elizabeth Cooperative Credit Union",
         "channel": "mfi",
         "kind": "credit_union",
+        "email": null,
         "programmes_confirmed": [],
         "parishes": [
           "St. Elizabeth"
@@ -1107,6 +1129,7 @@
         "name": "St. Thomas Cooperative Credit Union",
         "channel": "mfi",
         "kind": "credit_union",
+        "email": null,
         "programmes_confirmed": [],
         "parishes": [
           "St. Thomas"
@@ -1119,6 +1142,7 @@
         "name": "McKayla Financial Services",
         "channel": "mfi",
         "kind": "microfinance",
+        "email": null,
         "programmes_confirmed": [],
         "parishes": [],
         "island_wide": null,
@@ -1129,6 +1153,7 @@
         "name": "First Union Financial Company",
         "channel": "mfi",
         "kind": "microfinance",
+        "email": null,
         "programmes_confirmed": [],
         "parishes": [],
         "island_wide": null,
@@ -1139,6 +1164,7 @@
         "name": "Proactive Financial Services",
         "channel": "mfi",
         "kind": "microfinance",
+        "email": null,
         "programmes_confirmed": [],
         "parishes": [],
         "island_wide": null,
@@ -1149,6 +1175,7 @@
         "name": "Bull Investments",
         "channel": "mfi",
         "kind": "microfinance",
+        "email": null,
         "programmes_confirmed": [],
         "parishes": [],
         "island_wide": null,
@@ -1234,6 +1261,22 @@
     ],
     "parish_filter": {
       "text": "Which parish are you in?",
+      "options": [
+        "Kingston",
+        "St. Andrew",
+        "St. Thomas",
+        "Portland",
+        "St. Mary",
+        "St. Ann",
+        "Trelawny",
+        "St. James",
+        "Hanover",
+        "Westmoreland",
+        "St. Elizabeth",
+        "Manchester",
+        "Clarendon",
+        "St. Catherine"
+      ],
       "purpose": "Filters the partner list to lenders near her. Asked on the result screen, not as a sixth question.",
       "note": "M5 gives extra focus to Trelawny, St. Elizabeth, Westmoreland and St. James.",
       "verify": "Partner branch locations are not in this file. Ask DBJ or add manually."
@@ -1245,6 +1288,27 @@
       "when": "cef.when passes and best match type is loan"
     },
     "what_to_say": "I am asking about the DBJ {programme}.",
+    "email_draft": {
+      "subject": "Enquiry about the DBJ {programme}",
+      "greeting": "Hello {lender},",
+      "intro": "I am asking about the DBJ {programme}. The Build Back guide says I may be eligible, and I would like to know how to apply.",
+      "about_heading": "About my business:",
+      "fields": {
+        "sector": "Type of business",
+        "trading_time": "Trading for",
+        "stage": "Registered",
+        "amount_jmd": "Financing needed",
+        "purpose": "Needed for"
+      },
+      "documents_heading": "I can bring:",
+      "contact_heading": "Please contact me:",
+      "contact_lines": [
+        "Name: ",
+        "Phone: "
+      ],
+      "closing": "Thank you.",
+      "note": "The person sends this from their own email app, to one lender at a time. The app sends and keeps nothing. Keep the may-be-eligible wording."
+    },
     "heads_up": [
       "Lenders usually ask for a Tax Compliance Letter.",
       "Lenders will look at your credit history."
@@ -1455,7 +1519,8 @@
       "ht",
       "es"
     ],
-    "pattern": "Any user-facing text field may be a string, or an object keyed by language code, e.g. {\"en\":\"...\",\"ht\":\"...\"}. Read with a helper: t(field, lang)."
+    "pattern": "Any user-facing text field may be a string, or an object keyed by language code, e.g. {\"en\":\"...\",\"ht\":\"...\"}. Read with a helper: t(field, lang).",
+    "interest_display_note": "terms.interest_display is the only rate text shown to users. interest_note is for the team. A programme with no interest_display shows no rate."
   },
   "matcher": {
     "summary": "Deterministic. Plain code evaluates conditions; no AI decides eligibility.",

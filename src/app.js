@@ -5,6 +5,8 @@
 import { match } from "./matcher.js";
 import { createTranslator } from "./t.js";
 import { buildAnswers, toggleMulti, isAnswered, isExclusive } from "./answers.js";
+import { h } from "./dom.js";
+import { resultScreen } from "./result-view.js";
 
 const app = document.getElementById("app");
 
@@ -17,27 +19,9 @@ const state = {
   index: 0, // current question
   selections: {}, // { [questionId]: value | value[] }
   subOpen: false, // the "Other" sub-list is showing
+  parish: null, // chosen on the result screen to filter lenders
+  ticks: new Set(), // Get formal checklist items ticked
 };
-
-// ---------------------------------------------------------------------------
-// Small DOM helper: h("p", { class: "x" }, "text", child, ...)
-// Text is always set as text, never as HTML.
-// ---------------------------------------------------------------------------
-
-function h(tag, attrs = {}, ...children) {
-  const el = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) {
-    if (v === null || v === undefined || v === false) continue;
-    if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
-    else if (k === "class") el.className = v;
-    else el.setAttribute(k, v === true ? "" : v);
-  }
-  for (const c of children.flat()) {
-    if (c === null || c === undefined || c === false || c === "") continue;
-    el.append(c instanceof Node ? c : document.createTextNode(String(c)));
-  }
-  return el;
-}
 
 function show(...nodes) {
   app.replaceChildren(...nodes);
@@ -90,6 +74,8 @@ function back() {
 
 function startAgain() {
   state.selections = {};
+  state.parish = null;
+  state.ticks = new Set();
   go("welcome", 0);
 }
 
@@ -212,50 +198,11 @@ function optionList(options, isChosen, onTap, multi, question) {
   );
 }
 
-// Interim result screen. Step 4 replaces this with the full result.
+// The result screen: see src/result-view.js.
 function renderResult() {
-  const answers = buildAnswers(settings, state.selections);
-  const r = match(settings, answers);
-  const rs = settings.result_screen;
-  const nameOf = (m) => tr.text(m.name);
-
-  const parts = [];
-  if (r.get_formal) {
-    parts.push(h("div", { class: "card" },
-      h("h2", {}, tr.text(settings.get_formal.title)),
-      h("p", {}, tr.text(settings.get_formal.intro)),
-    ));
-  }
-  parts.push(h(r.get_formal ? "h2" : "h1", {},
-    r.provisional ? tr.ui("result_heading_provisional") : tr.ui("result_heading")));
-
-  if (r.best_match) {
-    parts.push(h("div", { class: "card" },
-      h("p", { class: "muted small" }, tr.ui("result_best_match")),
-      h("p", {}, h("strong", {}, tr.text(rs.wording, { programme: nameOf(r.best_match) }))),
-      r.best_match.checks.length
-        ? h("p", { class: "small" }, tr.ui("status_possible"), " ", r.best_match.checks.join("; "))
-        : null,
-    ));
-    if (r.runner_up) {
-      parts.push(h("div", { class: "card" },
-        h("p", { class: "muted small" }, tr.ui("result_runner_up")),
-        h("p", {}, tr.text(rs.wording, { programme: nameOf(r.runner_up) })),
-      ));
-    }
-  } else if (r.no_match) {
-    parts.push(h("div", { class: "card" },
-      h("h2", {}, tr.ui("no_match_heading")),
-      h("p", {}, tr.text(r.no_match.message)),
-    ));
-  }
-
-  parts.push(h("p", { class: "note" }, tr.text(rs.reminder)));
-  parts.push(h("div", { class: "spacer" }));
-  parts.push(h("div", { class: "footer" },
-    h("button", { class: "primary", onclick: startAgain }, tr.ui("nav_start_again")),
-  ));
-  show(...parts);
+  const answers = { ...buildAnswers(settings, state.selections), parish: state.parish };
+  const result = match(settings, answers);
+  show(...resultScreen({ settings, tr, result, answers, state, onStartAgain: startAgain }));
 }
 
 // ---------------------------------------------------------------------------
