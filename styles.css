@@ -209,3 +209,12 @@ a.primary { display: flex; align-items: center; justify-content: center; text-de
 .sheet .actions { margin-top: 8px; }
 .link.inline { min-height: 0; padding: 0; }
 .contact-summary { margin-bottom: 10px; }
+
+/* Offline / back online bar */
+.net {
+  position: sticky; top: 0; z-index: 10;
+  padding: calc(8px + env(safe-area-inset-top, 0px)) 16px 8px;
+  text-align: center; font-size: 0.95rem; font-weight: 600;
+}
+.net.offline { background: var(--note-bg); border-bottom: 2px solid var(--note-line); }
+.net.online { background: var(--chosen-bg); border-bottom: 2px solid var(--brand); }

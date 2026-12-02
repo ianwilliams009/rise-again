@@ -230,6 +230,7 @@ async function start() {
     document.title = tr.ui("app_name");
     state.selections = {};
     go("welcome", 0, { replace: true });
+    watchNetwork();
   } catch (err) {
     console.error(err);
     // ui.json may be what failed to load, so this message cannot come from it.
@@ -238,6 +239,44 @@ async function start() {
       h("button", { class: "primary", onclick: start }, "Try again"),
     );
   }
+}
+
+// ---------------------------------------------------------------------------
+// Offline support
+// ---------------------------------------------------------------------------
+
+/** A small bar at the top saying when the phone is offline, and when it is back. */
+function watchNetwork() {
+  if (document.getElementById("net")) return;
+  const bar = h("div", { id: "net", class: "net", role: "status", hidden: true });
+  document.body.prepend(bar);
+  let timer;
+  const update = (online, announceBack) => {
+    clearTimeout(timer);
+    if (!online) {
+      bar.textContent = tr.ui("network_offline");
+      bar.className = "net offline";
+      bar.hidden = false;
+    } else if (announceBack) {
+      bar.textContent = tr.ui("network_back_online");
+      bar.className = "net online";
+      bar.hidden = false;
+      timer = setTimeout(() => { bar.hidden = true; }, 3000);
+    } else {
+      bar.hidden = true;
+    }
+  };
+  window.addEventListener("offline", () => update(false));
+  window.addEventListener("online", () => update(true, true));
+  update(navigator.onLine, false);
+}
+
+// The service worker (sw.js) keeps a copy of the finder so it opens and works
+// with no signal after the first visit.
+if ("serviceWorker" in navigator && window.isSecureContext) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch((err) => console.warn("Offline support unavailable", err));
+  });
 }
 
 start();

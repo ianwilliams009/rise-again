@@ -1,0 +1,14 @@
+{
+  "name": "Build Back",
+  "short_name": "Build Back",
+  "description": "Find DBJ financing your business may be eligible for.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f6f2",
+  "theme_color": "#0b5d3b",
+  "lang": "en",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

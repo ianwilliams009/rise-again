@@ -49,6 +49,8 @@ Key files:
 - Design for a small phone screen first: large tap targets, one question per screen, short plain sentences.
 - Must work on weak or patchy signal: small page weight, no heavy frameworks or large images, works offline once loaded, and degrades gracefully when the network drops.
 - The matcher runs on the device. Getting a result needs no server round trip.
+- `sw.js` (service worker) caches every file on the first visit, answers from the cache at once, and refreshes in the background. When you add, remove or rename a file the app loads, add it to `PRECACHE` in `sw.js` and bump `VERSION`; `tests/offline.test.js` fails if the list is incomplete. Keep the whole finder under 100 KB compressed (also tested).
+- The built-in browser pane in the Claude app does not run service workers; test offline behaviour in a normal Chrome or Edge.
 
 ### Language
 - English first.
