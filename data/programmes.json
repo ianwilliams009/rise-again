@@ -1,0 +1,1626 @@
+{
+  "meta": {
+    "title": "Build Back settings (Jamaica)",
+    "country": "JM",
+    "currency": "JMD",
+    "compiled": "2026-12-02",
+    "status": "DRAFT built from public web sources. Every item marked verify must be confirmed with DBJ before use.",
+    "result_wording": "Always say 'you may be eligible'. Never say 'you qualify'. A lender makes every credit decision.",
+    "disclaimer": "This is a guide, not an approval. Confirm details with your lender or DBJ.",
+    "version": "1.0 (final for Impact Lab build)",
+    "welcome": {
+      "heading": "Find financing for your business.",
+      "body": "Six short questions. About two minutes. No name needed. Your answers are not saved unless you ask us to pass them on.",
+      "button": "Start"
+    },
+    "materials_note": "Use 8% fixed for M5 in all materials, stated as applying to the Refinance and Reboot tracks. No rate is published for Rebuild.",
+    "product_name": "Build Back",
+    "schema_version": 1,
+    "file_per_country": "jm.json pattern: one settings file per country; no country rules in code."
+  },
+  "how_it_works": {
+    "summary": "DBJ does not lend directly to businesses. You apply at a partner lender, which assesses the application and draws the funds from DBJ.",
+    "steps": [
+      "Choose a partner lender (bank, credit union or microfinance institution).",
+      "Ask for the DBJ programme by name.",
+      "The lender assesses your application and applies to DBJ on your behalf.",
+      "DBJ releases funds to the lender, which lends to you."
+    ],
+    "source": "https://dbankjm.com/how-to-apply/"
+  },
+  "general_eligibility": {
+    "rules": [
+      {
+        "id": "registered",
+        "label": "Business registered in Jamaica (farmers: registered with RADA or the Ministry)",
+        "hard_cutoff": true,
+        "verify": "Confirm whether any product accepts unregistered businesses."
+      },
+      {
+        "id": "tax_compliant",
+        "label": "Valid Tax Compliance Letter (TCL)",
+        "hard_cutoff": true,
+        "verify": "Confirm."
+      },
+      {
+        "id": "viable_project",
+        "label": "Project is legal, technically feasible, financially viable and environmentally sound",
+        "hard_cutoff": false
+      },
+      {
+        "id": "lender_approval",
+        "label": "Approved by a partner lender",
+        "hard_cutoff": true
+      }
+    ],
+    "msme_size": {
+      "max_annual_revenue_jmd": 425000000,
+      "verify": "DBJ pages show two thresholds: J$150M with fewer than 50 employees, and J$425M. Ask which applies."
+    },
+    "source": "https://dbankjm.com/how-to-apply/"
+  },
+  "questions": [
+    {
+      "id": "purpose",
+      "text": "What do you need financing for?",
+      "help": "Select all that apply.",
+      "multi_select": true,
+      "options": [
+        {
+          "value": "recover",
+          "label": "Recovering from Hurricane Melissa",
+          "sets": {
+            "hurricane_impact": true
+          },
+          "acknowledgement": "We are sorry your business was affected. Recovery support may be available, and we will check it first."
+        },
+        {
+          "value": "equipment",
+          "label": "Equipment or machinery"
+        },
+        {
+          "value": "working_capital",
+          "label": "Stock, bills or operating costs"
+        },
+        {
+          "value": "expand",
+          "label": "Growing the business"
+        },
+        {
+          "value": "refinance",
+          "label": "Paying down an expensive loan"
+        },
+        {
+          "value": "tools",
+          "label": "Tools for my trade"
+        },
+        {
+          "value": "skills",
+          "label": "Support with records or a business plan"
+        }
+      ],
+      "lead_priority": [
+        "recover",
+        "refinance",
+        "equipment",
+        "tools",
+        "expand",
+        "working_capital",
+        "skills"
+      ],
+      "allow_free_text": true,
+      "default_sets": {
+        "hurricane_impact": false
+      }
+    },
+    {
+      "id": "sector",
+      "text": "What type of business do you run?",
+      "options": [
+        {
+          "value": "food_agro",
+          "label": "Food, baking or processing"
+        },
+        {
+          "value": "agriculture",
+          "label": "Farming"
+        },
+        {
+          "value": "manufacturing",
+          "label": "Manufacturing"
+        },
+        {
+          "value": "distribution_retail",
+          "label": "Retail or wholesale"
+        },
+        {
+          "value": "trades",
+          "label": "Skilled trade"
+        },
+        {
+          "value": "other",
+          "label": "Other",
+          "opens": [
+            {
+              "value": "health",
+              "label": "Health and wellness"
+            },
+            {
+              "value": "creative",
+              "label": "Creative (film, music, design, arts)"
+            },
+            {
+              "value": "tourism",
+              "label": "Tourism"
+            },
+            {
+              "value": "transport_logistics",
+              "label": "Transport or logistics"
+            },
+            {
+              "value": "services_other",
+              "label": "Services or something else"
+            }
+          ],
+          "store_child_only": true
+        }
+      ]
+    },
+    {
+      "id": "trading_time",
+      "text": "How long have you been trading?",
+      "help": "Count from when you first started selling, even if you registered later.",
+      "options": [
+        {
+          "value": 0,
+          "label": "Not started yet",
+          "sets": {
+            "months_trading": 0
+          }
+        },
+        {
+          "value": 6,
+          "label": "Less than a year",
+          "sets": {
+            "months_trading": 6
+          }
+        },
+        {
+          "value": 18,
+          "label": "One to two years",
+          "sets": {
+            "months_trading": 18
+          }
+        },
+        {
+          "value": 42,
+          "label": "Two to five years",
+          "sets": {
+            "months_trading": 42
+          }
+        },
+        {
+          "value": 96,
+          "label": "More than five years",
+          "sets": {
+            "months_trading": 96
+          }
+        }
+      ],
+      "note": "Values are band midpoints in months."
+    },
+    {
+      "id": "stage",
+      "text": "Is your business registered?",
+      "help": "If not yet, we will show you the steps.",
+      "options": [
+        {
+          "value": "registered",
+          "label": "Yes, registered",
+          "sets": {
+            "registered": true
+          }
+        },
+        {
+          "value": "in_progress",
+          "label": "Registration in progress",
+          "sets": {
+            "registered": false,
+            "get_formal": true
+          }
+        },
+        {
+          "value": "unregistered",
+          "label": "Not yet registered",
+          "sets": {
+            "registered": false,
+            "get_formal": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "amount_jmd",
+      "text": "How much financing do you need?",
+      "help": "An estimate is fine.",
+      "options": [
+        {
+          "value": "b1",
+          "label": "Up to J$500,000",
+          "sets": {
+            "amount_min": 0,
+            "amount_max": 500000
+          }
+        },
+        {
+          "value": "b2",
+          "label": "J$500,000 to J$5 million",
+          "sets": {
+            "amount_min": 500000,
+            "amount_max": 5000000
+          }
+        },
+        {
+          "value": "b3",
+          "label": "J$5 million to J$10 million",
+          "sets": {
+            "amount_min": 5000000,
+            "amount_max": 10000000
+          }
+        },
+        {
+          "value": "b4",
+          "label": "J$10 million to J$30 million",
+          "sets": {
+            "amount_min": 10000000,
+            "amount_max": 30000000
+          }
+        },
+        {
+          "value": "b5",
+          "label": "Over J$30 million",
+          "sets": {
+            "amount_min": 30000000,
+            "amount_max": null
+          }
+        },
+        {
+          "value": "unsure",
+          "label": "Not sure yet",
+          "sets": {
+            "amount_min": null,
+            "amount_max": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "money_handling",
+      "text": "How do you manage your business money?",
+      "help": "Select all that apply. This helps us suggest the right lender to start with.",
+      "multi_select": true,
+      "affects": "partner suggestion only, never eligibility",
+      "options": [
+        {
+          "value": "cash",
+          "label": "Cash"
+        },
+        {
+          "value": "partner_plan",
+          "label": "Partner plan"
+        },
+        {
+          "value": "credit_union",
+          "label": "Credit union"
+        },
+        {
+          "value": "bank",
+          "label": "Bank account"
+        },
+        {
+          "value": "mobile_wallet",
+          "label": "Mobile wallet"
+        },
+        {
+          "value": "skip",
+          "label": "Prefer not to say",
+          "sets": {
+            "money_handling": []
+          }
+        }
+      ]
+    }
+  ],
+  "programmes": [
+    {
+      "id": "m5_recovery",
+      "name": "M5 Business Recovery Programme",
+      "plain_summary": "Loans to help businesses hit by Hurricane Melissa get back on their feet.",
+      "type": "loan",
+      "tracks": [
+        {
+          "id": "refinance",
+          "label": "Refinance",
+          "use": "Restructure or pay down existing loans"
+        },
+        {
+          "id": "reboot",
+          "label": "Reboot",
+          "use": "Working capital: payroll, rent, utilities, stock"
+        },
+        {
+          "id": "rebuild",
+          "label": "Rebuild",
+          "use": "Repair or replace damaged assets"
+        }
+      ],
+      "terms": {
+        "max_loan_jmd": 50000000,
+        "min_loan_jmd": null,
+        "interest_rate_pct": 8,
+        "interest_note": "8% fixed for Refinance and Reboot. Rebuild rate not published. Use this figure in all materials.",
+        "max_tenure_years": 10,
+        "collateral_support_pct": 80,
+        "min_loan_note": "VERIFY. Launch reports gave a J$20M to J$50M range. Do not show a minimum to users until DBJ confirms."
+      },
+      "documents": [
+        "Business registration",
+        "Tax compliance",
+        "Financial statements or cash flow projections",
+        "Bank statements",
+        "Proof of need: quotes, invoices or photos of damage"
+      ],
+      "apply_through": [
+        "afi",
+        "mfi"
+      ],
+      "verify": [
+        "Minimum loan size. Launch reports gave a J$20M to J$50M range; is there a tier for micro businesses?",
+        "Eligible sectors. DBJ page lists agriculture, logistics, tourism, transportation; press lists agriculture, manufacturing, distribution, tourism. Does a bakery qualify?",
+        "Full list of participating lenders (reported as nine banks after expansion).",
+        "Whether grants are available under Rebuild."
+      ],
+      "sources": [
+        "https://dbankjm.com/m5-recovery/",
+        "https://jis.gov.jm/dbj-launches-10-billion-business-recovery-programme/",
+        "https://opm.gov.jm/dbj-launches-j10-billion-m5-business-recovery-programme-to-support-enterprises-affected-by-hurricane-melissa/"
+      ],
+      "small_amount_routing": {
+        "threshold_jmd": 5000000,
+        "threshold_note": "A setting. Adjust once DBJ confirms the M5 minimum.",
+        "when": [
+          {
+            "field": "amount_max",
+            "op": "lte",
+            "value": 5000000
+          }
+        ],
+        "action": "Still show M5 as 'may be eligible', but lead where_to_go with microfinance partners and credit unions.",
+        "message": "For smaller amounts, a microfinance lender or credit union is usually the quickest place to start. Ask them about DBJ recovery funds.",
+        "partner_type_first": [
+          "mfi"
+        ]
+      },
+      "verified": false,
+      "last_checked": "2026-12-02",
+      "checked_against": "Public web sources only",
+      "priority": 1,
+      "eligibility": [
+        {
+          "field": "registered",
+          "op": "is_true",
+          "label": "Registered business"
+        },
+        {
+          "field": "hurricane_impact",
+          "op": "is_true",
+          "label": "Affected by Hurricane Melissa"
+        },
+        {
+          "field": "purposes",
+          "op": "any_in",
+          "value": [
+            "recover",
+            "refinance",
+            "working_capital",
+            "equipment"
+          ]
+        },
+        {
+          "field": "sector",
+          "op": "in",
+          "value": [
+            "agriculture",
+            "food_agro",
+            "manufacturing",
+            "tourism",
+            "transport_logistics",
+            "distribution_retail"
+          ],
+          "soft": true,
+          "label": "Sector (to be confirmed by DBJ)"
+        },
+        {
+          "field": "months_trading",
+          "op": "gte",
+          "value": 12,
+          "soft": true,
+          "label": "Start-ups are generally not targeted"
+        },
+        {
+          "field": "amount_min",
+          "op": "lte",
+          "value": 50000000,
+          "label": "Up to J$50 million"
+        }
+      ],
+      "rules_reference": {
+        "requires_registration": true,
+        "requires_hurricane_impact": true,
+        "requires_good_credit": true,
+        "purposes": [
+          "recover",
+          "refinance",
+          "working_capital",
+          "equipment"
+        ],
+        "sectors": [
+          "agriculture",
+          "food_agro",
+          "manufacturing",
+          "tourism",
+          "transport_logistics",
+          "distribution_retail"
+        ],
+        "priority_parishes": [
+          "Trelawny",
+          "St. Elizabeth",
+          "Westmoreland",
+          "St. James"
+        ],
+        "startups": "Generally not targeted; depends on lender."
+      },
+      "rules_reference_note": "Human-readable background. Code reads 'eligibility', not this.",
+      "partner_ids": [
+        "jmmb",
+        "jn_bank"
+      ]
+    },
+    {
+      "id": "orbit",
+      "name": "ORBIT Loan",
+      "plain_summary": "A lower-rate loan, mainly for equipment, for businesses in four priority sectors.",
+      "type": "loan",
+      "terms": {
+        "max_loan_jmd": 30000000,
+        "financing_pct_of_project": 90,
+        "interest_rate_pct": 8,
+        "interest_note": "Fixed for five years.",
+        "max_tenure_years": 10,
+        "moratorium_months": 12,
+        "moratorium_note": "Principal only.",
+        "guarantee_cover_pct": 90
+      },
+      "documents": [],
+      "apply_through": [
+        "afi"
+      ],
+      "verify": [
+        "Whether NCB also offers ORBIT (named in the launch report, not on DBJ's page).",
+        "Whether primary farming qualifies or only agro-processing.",
+        "Required documents."
+      ],
+      "sources": [
+        "https://dbankjm.com/orbit/",
+        "https://jis.gov.jm/dbj-unveils-2b-orbit-loan-facility-to-boost-msmes-in-key-growth-sectors/"
+      ],
+      "verified": false,
+      "last_checked": "2026-12-02",
+      "checked_against": "Public web sources only",
+      "priority": 2,
+      "eligibility": [
+        {
+          "field": "registered",
+          "op": "is_true",
+          "label": "Registered business"
+        },
+        {
+          "field": "sector",
+          "op": "in",
+          "value": [
+            "manufacturing",
+            "food_agro",
+            "agriculture",
+            "health",
+            "creative"
+          ],
+          "label": "Priority sector"
+        },
+        {
+          "field": "purposes",
+          "op": "any_in",
+          "value": [
+            "equipment",
+            "expand",
+            "recover"
+          ],
+          "label": "Mainly for equipment (at least 60%)"
+        },
+        {
+          "field": "amount_min",
+          "op": "lte",
+          "value": 30000000,
+          "label": "Up to J$30 million"
+        }
+      ],
+      "rules_reference": {
+        "requires_registration": true,
+        "max_annual_revenue_jmd": 425000000,
+        "min_equipment_share_pct": 60,
+        "purposes": [
+          "equipment",
+          "expand"
+        ],
+        "sectors": [
+          "manufacturing",
+          "food_agro",
+          "agriculture",
+          "health",
+          "creative"
+        ],
+        "growth_intent": "Business can expand, replicate or reach new markets."
+      },
+      "rules_reference_note": "Human-readable background. Code reads 'eligibility', not this.",
+      "partner_ids": [
+        "first_global_bank",
+        "jmmb",
+        "jn_bank"
+      ]
+    },
+    {
+      "id": "cef",
+      "name": "Credit Enhancement Facility (CEF)",
+      "plain_summary": "If you do not have enough security for a loan, DBJ can stand behind most of it so the lender can say yes.",
+      "type": "guarantee",
+      "pairs_with": [
+        "msme_loan",
+        "orbit",
+        "m5_recovery",
+        "agribiz"
+      ],
+      "tiers": [
+        {
+          "id": "startup",
+          "label": "Start-up loan",
+          "max_loan_jmd": 5000000,
+          "cover_pct": 80,
+          "min_months_trading": 12
+        },
+        {
+          "id": "small",
+          "label": "Small loan",
+          "max_loan_jmd": 10000000,
+          "cover_pct": 90,
+          "min_months_trading": 24
+        },
+        {
+          "id": "general",
+          "label": "General MSME loan",
+          "max_loan_jmd": 30000000,
+          "cover_pct": 80,
+          "min_months_trading": 24
+        }
+      ],
+      "terms": {
+        "annual_fee_pct": 2,
+        "fee_note": "Plus GCT, on the guaranteed amount."
+      },
+      "how_to_access": "Apply for a loan at a participating lender. The lender requests the guarantee for you.",
+      "apply_through": [
+        "afi"
+      ],
+      "verify": [
+        "Whether microfinance partners can use the CEF.",
+        "Small-loan ceiling (one DBJ page shows J$10M, another mentions J$11M).",
+        "Ownership rule (one page states at least 51% Jamaican ownership).",
+        "That the 12 and 24 month rules count time trading, not time since registration. DBJ's pages say 'in operation'."
+      ],
+      "sources": [
+        "https://dbankjm.com/cef/",
+        "https://www.dbja2f.com/"
+      ],
+      "verified": false,
+      "last_checked": "2026-12-02",
+      "checked_against": "Public web sources only",
+      "role": "add_on",
+      "when": [
+        {
+          "field": "registered",
+          "op": "is_true"
+        },
+        {
+          "field": "months_trading",
+          "op": "gte",
+          "value": 12
+        },
+        {
+          "field": "amount_min",
+          "op": "lte",
+          "value": 30000000
+        }
+      ],
+      "tier_rule": "Pick the first tier where months_trading >= min_months_trading and amount fits max_loan_jmd, in order: small (if amount_max <= 10M and months_trading >= 24), general (months_trading >= 24), startup (months_trading >= 12).",
+      "rules_reference": {
+        "requires_registration": true,
+        "max_annual_revenue_jmd": 425000000,
+        "requires_good_credit": true,
+        "min_months_trading": 12
+      },
+      "rules_reference_note": "Human-readable background. Code reads 'eligibility', not this."
+    },
+    {
+      "id": "msme_loan",
+      "name": "DBJ MSME Loan",
+      "plain_summary": "A general business loan for buying assets or expanding, offered through banks and credit unions.",
+      "type": "loan",
+      "terms": {
+        "financing_pct_of_project": 90,
+        "max_tenure_years": 10,
+        "moratorium_months": 24,
+        "interest_rate_pct_range": [
+          9.5,
+          10
+        ],
+        "interest_note": "From an older DBJ page; likely out of date.",
+        "max_loan_jmd": null,
+        "max_loan_note": "Not published. Verify."
+      },
+      "apply_through": [
+        "afi"
+      ],
+      "verify": [
+        "Current interest rate and maximum loan size.",
+        "Size threshold: J$150M and under 50 employees, or J$425M."
+      ],
+      "sources": [
+        "https://dbankjm.com/loans-through-approved-financial-institutions-afis/",
+        "https://dbankjm.com/"
+      ],
+      "verified": false,
+      "last_checked": "2026-12-02",
+      "checked_against": "Public web sources only",
+      "priority": 5,
+      "eligibility": [
+        {
+          "field": "registered",
+          "op": "is_true",
+          "label": "Registered business"
+        },
+        {
+          "field": "purposes",
+          "op": "any_in",
+          "value": [
+            "equipment",
+            "expand",
+            "working_capital"
+          ]
+        },
+        {
+          "field": "purposes",
+          "op": "none_in",
+          "value": [
+            "refinance"
+          ],
+          "soft": true,
+          "label": "Refinancing is excluded"
+        }
+      ],
+      "rules_reference": {
+        "requires_registration": true,
+        "requires_tax_compliance": true,
+        "purposes": [
+          "equipment",
+          "expand",
+          "working_capital"
+        ],
+        "sectors": "all",
+        "excluded_uses": [
+          "Buying another business",
+          "Speculative real estate",
+          "Overdrafts",
+          "Refinancing"
+        ]
+      },
+      "rules_reference_note": "Human-readable background. Code reads 'eligibility', not this."
+    },
+    {
+      "id": "agribiz",
+      "name": "AgriBiz Loan",
+      "plain_summary": "A loan for farmers and agricultural businesses.",
+      "type": "loan",
+      "terms": {
+        "max_loan_jmd": 40000000,
+        "max_tenure_years": 10
+      },
+      "apply_through": [
+        "afi"
+      ],
+      "verify": [
+        "Interest rate.",
+        "Whether agro-processors such as bakeries qualify."
+      ],
+      "sources": [
+        "https://dbankjm.com/the-dbj-agribiz-programme/",
+        "https://dbankjm.com/"
+      ],
+      "verified": false,
+      "last_checked": "2026-12-02",
+      "checked_against": "Public web sources only",
+      "priority": 3,
+      "eligibility": [
+        {
+          "field": "registered",
+          "op": "is_true",
+          "label": "Registered business"
+        },
+        {
+          "field": "sector",
+          "op": "in",
+          "value": [
+            "agriculture",
+            "food_agro"
+          ]
+        },
+        {
+          "field": "purposes",
+          "op": "any_in",
+          "value": [
+            "equipment",
+            "expand",
+            "working_capital",
+            "recover"
+          ]
+        },
+        {
+          "field": "amount_min",
+          "op": "lte",
+          "value": 40000000,
+          "label": "Up to J$40 million"
+        }
+      ],
+      "rules_reference": {
+        "requires_registration": true,
+        "registration_note": "Farmers register with RADA.",
+        "sectors": [
+          "agriculture",
+          "food_agro"
+        ],
+        "purposes": [
+          "equipment",
+          "expand",
+          "working_capital"
+        ]
+      },
+      "rules_reference_note": "Human-readable background. Code reads 'eligibility', not this."
+    },
+    {
+      "id": "tool_loan",
+      "name": "Tool Loan",
+      "plain_summary": "A small loan for tradespeople to buy tools.",
+      "type": "loan",
+      "terms": {
+        "max_loan_jmd": 500000
+      },
+      "apply_through": [
+        "mfi"
+      ],
+      "verify": [
+        "Eligibility rules, rate, partner lenders and whether registration is required."
+      ],
+      "sources": [
+        "https://dbankjm.com/"
+      ],
+      "verified": false,
+      "last_checked": "2026-12-02",
+      "checked_against": "Public web sources only",
+      "priority": 4,
+      "eligibility": [
+        {
+          "field": "sector",
+          "op": "in",
+          "value": [
+            "trades"
+          ]
+        },
+        {
+          "field": "purposes",
+          "op": "any_in",
+          "value": [
+            "tools",
+            "equipment",
+            "recover"
+          ]
+        },
+        {
+          "field": "amount_max",
+          "op": "lte",
+          "value": 500000,
+          "label": "Up to J$500,000"
+        }
+      ],
+      "rules_reference": {
+        "sectors": [
+          "trades"
+        ],
+        "purposes": [
+          "tools",
+          "equipment"
+        ]
+      },
+      "rules_reference_note": "Human-readable background. Code reads 'eligibility', not this."
+    },
+    {
+      "id": "vta",
+      "name": "Voucher for Technical Assistance",
+      "plain_summary": "A voucher that pays for help with records, financial statements and business plans, so you are ready to borrow.",
+      "type": "grant_voucher",
+      "terms": {
+        "min_value_jmd": 50000,
+        "max_value_jmd": 200000
+      },
+      "use_as_fallback": true,
+      "verify": [
+        "Whether the programme is currently open, eligibility, and how to apply."
+      ],
+      "sources": [
+        "https://www.dbja2f.com/"
+      ],
+      "verified": false,
+      "last_checked": "2026-12-02",
+      "checked_against": "Public web sources only",
+      "priority": 6,
+      "eligibility": [
+        {
+          "field": "purposes",
+          "op": "any_in",
+          "value": [
+            "skills"
+          ]
+        }
+      ],
+      "rules_reference": {
+        "purposes": [
+          "skills"
+        ],
+        "sectors": "all"
+      },
+      "rules_reference_note": "Human-readable background. Code reads 'eligibility', not this."
+    }
+  ],
+  "partners": {
+    "note": "From an older DBJ page. Confirm the current list and which partner offers which programme. 'parishes' is empty where branch locations are unknown; an empty list with island_wide null means 'show to everyone'.",
+    "source": "https://dbankjm.com/loans-through-approved-financial-institutions-afis/",
+    "list": [
+      {
+        "id": "cibc_first_caribbean",
+        "name": "CIBC First Caribbean",
+        "channel": "afi",
+        "kind": "bank",
+        "programmes_confirmed": [],
+        "parishes": [],
+        "island_wide": null,
+        "verified": false
+      },
+      {
+        "id": "first_global_bank",
+        "name": "First Global Bank",
+        "channel": "afi",
+        "kind": "bank",
+        "programmes_confirmed": [
+          "orbit"
+        ],
+        "parishes": [],
+        "island_wide": null,
+        "verified": false
+      },
+      {
+        "id": "jmmb",
+        "name": "JMMB",
+        "channel": "afi",
+        "kind": "bank",
+        "programmes_confirmed": [
+          "m5_recovery",
+          "orbit"
+        ],
+        "parishes": [],
+        "island_wide": null,
+        "verified": false
+      },
+      {
+        "id": "jn_bank",
+        "name": "JN Bank",
+        "channel": "afi",
+        "kind": "bank",
+        "programmes_confirmed": [
+          "m5_recovery",
+          "orbit"
+        ],
+        "parishes": [],
+        "island_wide": null,
+        "verified": false
+      },
+      {
+        "id": "national_commercial_bank_ncb",
+        "name": "National Commercial Bank (NCB)",
+        "channel": "afi",
+        "kind": "bank",
+        "programmes_confirmed": [],
+        "parishes": [],
+        "island_wide": null,
+        "verified": false
+      },
+      {
+        "id": "sagicor_bank",
+        "name": "Sagicor Bank",
+        "channel": "afi",
+        "kind": "bank",
+        "programmes_confirmed": [],
+        "parishes": [],
+        "island_wide": null,
+        "verified": false
+      },
+      {
+        "id": "scotiabank_jamaica",
+        "name": "Scotiabank Jamaica",
+        "channel": "afi",
+        "kind": "bank",
+        "programmes_confirmed": [],
+        "parishes": [],
+        "island_wide": null,
+        "verified": false
+      },
+      {
+        "id": "vmbs",
+        "name": "VMBS",
+        "channel": "afi",
+        "kind": "bank",
+        "programmes_confirmed": [],
+        "parishes": [],
+        "island_wide": null,
+        "verified": false
+      },
+      {
+        "id": "exim_bank_jamaica",
+        "name": "EXIM Bank Jamaica",
+        "channel": "afi",
+        "kind": "bank",
+        "programmes_confirmed": [],
+        "parishes": [],
+        "island_wide": null,
+        "verified": false
+      },
+      {
+        "id": "national_people_s_cooperative_bank",
+        "name": "National People's Cooperative Bank",
+        "channel": "afi",
+        "kind": "bank",
+        "programmes_confirmed": [],
+        "parishes": [],
+        "island_wide": null,
+        "verified": false
+      },
+      {
+        "id": "cok_sodality_cooperative_credit_union",
+        "name": "COK Sodality Cooperative Credit Union",
+        "channel": "afi",
+        "kind": "credit_union",
+        "programmes_confirmed": [],
+        "parishes": [],
+        "island_wide": null,
+        "verified": false
+      },
+      {
+        "id": "first_heritage_cooperative_credit_union",
+        "name": "First Heritage Cooperative Credit Union",
+        "channel": "afi+mfi",
+        "kind": "credit_union",
+        "programmes_confirmed": [],
+        "parishes": [],
+        "island_wide": null,
+        "verified": false
+      },
+      {
+        "id": "jdf_cooperative_credit_union",
+        "name": "JDF Cooperative Credit Union",
+        "channel": "afi",
+        "kind": "credit_union",
+        "programmes_confirmed": [],
+        "parishes": [],
+        "island_wide": null,
+        "verified": false
+      },
+      {
+        "id": "ncb_cooperative_credit_union",
+        "name": "NCB Cooperative Credit Union",
+        "channel": "afi",
+        "kind": "credit_union",
+        "programmes_confirmed": [],
+        "parishes": [],
+        "island_wide": null,
+        "verified": false
+      },
+      {
+        "id": "palisadoes_cooperative_credit_union",
+        "name": "Palisadoes Cooperative Credit Union",
+        "channel": "afi",
+        "kind": "credit_union",
+        "programmes_confirmed": [],
+        "parishes": [],
+        "island_wide": null,
+        "verified": false
+      },
+      {
+        "id": "access_financial_services",
+        "name": "Access Financial Services",
+        "channel": "mfi",
+        "kind": "microfinance",
+        "programmes_confirmed": [],
+        "parishes": [],
+        "island_wide": null,
+        "verified": false
+      },
+      {
+        "id": "jn_small_business_loans",
+        "name": "JN Small Business Loans",
+        "channel": "mfi",
+        "kind": "microfinance",
+        "programmes_confirmed": [],
+        "parishes": [],
+        "island_wide": null,
+        "verified": false
+      },
+      {
+        "id": "micro_credit",
+        "name": "Micro Credit",
+        "channel": "mfi",
+        "kind": "microfinance",
+        "programmes_confirmed": [],
+        "parishes": [],
+        "island_wide": null,
+        "verified": false
+      },
+      {
+        "id": "st_elizabeth_cooperative_credit_union",
+        "name": "St. Elizabeth Cooperative Credit Union",
+        "channel": "mfi",
+        "kind": "credit_union",
+        "programmes_confirmed": [],
+        "parishes": [
+          "St. Elizabeth"
+        ],
+        "island_wide": null,
+        "verified": false
+      },
+      {
+        "id": "st_thomas_cooperative_credit_union",
+        "name": "St. Thomas Cooperative Credit Union",
+        "channel": "mfi",
+        "kind": "credit_union",
+        "programmes_confirmed": [],
+        "parishes": [
+          "St. Thomas"
+        ],
+        "island_wide": null,
+        "verified": false
+      },
+      {
+        "id": "mckayla_financial_services",
+        "name": "McKayla Financial Services",
+        "channel": "mfi",
+        "kind": "microfinance",
+        "programmes_confirmed": [],
+        "parishes": [],
+        "island_wide": null,
+        "verified": false
+      },
+      {
+        "id": "first_union_financial_company",
+        "name": "First Union Financial Company",
+        "channel": "mfi",
+        "kind": "microfinance",
+        "programmes_confirmed": [],
+        "parishes": [],
+        "island_wide": null,
+        "verified": false
+      },
+      {
+        "id": "proactive_financial_services",
+        "name": "Proactive Financial Services",
+        "channel": "mfi",
+        "kind": "microfinance",
+        "programmes_confirmed": [],
+        "parishes": [],
+        "island_wide": null,
+        "verified": false
+      },
+      {
+        "id": "bull_investments",
+        "name": "Bull Investments",
+        "channel": "mfi",
+        "kind": "microfinance",
+        "programmes_confirmed": [],
+        "parishes": [],
+        "island_wide": null,
+        "verified": false
+      }
+    ],
+    "suggest_order": {
+      "bank_users": [
+        "bank",
+        "credit_union",
+        "microfinance"
+      ],
+      "credit_union_users": [
+        "credit_union",
+        "microfinance",
+        "bank"
+      ],
+      "cash_partner_wallet_users": [
+        "microfinance",
+        "credit_union",
+        "bank"
+      ]
+    }
+  },
+  "typical_documents": [
+    "Business registration",
+    "ID and Taxpayer Registration Number (TRN)",
+    "Tax Compliance Letter",
+    "Proof of income: financial statements, bank statements or cash flow projections",
+    "Proof of security, if you have any",
+    "Business plan"
+  ],
+  "no_match_paths": [
+    {
+      "id": "too_new",
+      "when": [
+        {
+          "field": "months_trading",
+          "op": "lt",
+          "value": 12
+        }
+      ],
+      "message": "Most loans need at least a year of trading. A credit union or microfinance partner may still be able to help, and a technical assistance voucher can get your records and plan ready.",
+      "suggest": [
+        "vta"
+      ]
+    },
+    {
+      "id": "no_account",
+      "when": [
+        {
+          "field": "money_handling",
+          "op": "none_in",
+          "value": [
+            "bank",
+            "credit_union"
+          ]
+        }
+      ],
+      "message": "You do not need a bank account to begin. A credit union or microfinance partner is a good first door. Bring your sales book or partner plan record.",
+      "verify": "Confirm which partners accept applicants without a bank account, and what proof they accept."
+    },
+    {
+      "id": "default",
+      "when": [],
+      "message": "No programme is a clear match today. Speak with a DBJ officer, who can point you to the right partner.",
+      "contact": "https://dbankjm.com/contact-us-3/"
+    }
+  ],
+  "result_screen": {
+    "wording": "You may be eligible for: {programme}",
+    "sections": [
+      "best_match",
+      "why_it_fits",
+      "runner_up",
+      "guarantee_note",
+      "also_available",
+      "where_to_go",
+      "what_to_bring",
+      "contact_step",
+      "reminder",
+      "source"
+    ],
+    "parish_filter": {
+      "text": "Which parish are you in?",
+      "purpose": "Filters the partner list to lenders near her. Asked on the result screen, not as a sixth question.",
+      "note": "M5 gives extra focus to Trelawny, St. Elizabeth, Westmoreland and St. James.",
+      "verify": "Partner branch locations are not in this file. Ask DBJ or add manually."
+    },
+    "guarantee_note": {
+      "show": "always, on loan results",
+      "text": "No land or vehicle to put up? Ask the lender about the DBJ guarantee. It may cover most of the loan.",
+      "programme": "cef",
+      "when": "cef.when passes and best match type is loan"
+    },
+    "what_to_say": "I am asking about the DBJ {programme}.",
+    "heads_up": [
+      "Lenders usually ask for a Tax Compliance Letter.",
+      "Lenders will look at your credit history."
+    ],
+    "reminder": "This is a guide, not an approval. The lender makes the decision.",
+    "actions": [
+      "Send to WhatsApp",
+      "Find a partner near me",
+      "Start again"
+    ],
+    "unverified_badge": "To be confirmed with DBJ"
+  },
+  "matching_notes": [
+    "Purpose is multi-select. Use lead_priority to choose the leading need; other selected needs can surface the runner-up.",
+    "If 'recover' is selected, check m5_recovery first.",
+    "Security is not asked. Show the CEF guarantee note on every loan result instead.",
+    "Annual revenue is not asked. Loan amount stands in; all micro and small users fall under the J$425M ceiling.",
+    "money_handling never excludes a programme. bank -> suggest AFI banks; credit_union -> credit unions; cash/partner_plan/mobile_wallet -> MFIs and credit unions first.",
+    "Null answers (Not sure yet, Prefer not to say) must not cause an error or a no-match.",
+    "personal_data features are all disabled by default. The finder must work fully with them off.",
+    "Time-in-business rules use months_trading (from trading_time), not time since registration.",
+    "Unregistered users get the Get formal checklist plus a provisional result. Never a dead end."
+  ],
+  "personal_data": {
+    "principle": "No personal details are needed to get a result. Nothing is asked before the result screen.",
+    "hackathon_rule": "Demo with a made-up person only. Do not store any real personal data.",
+    "optional_contact_step": {
+      "shown": "After the result, as a choice. She keeps her result whether or not she fills it in.",
+      "enabled": false,
+      "enable_when": "A partner lender has agreed to follow up and DBJ has approved the consent wording.",
+      "prompt": "Would you like a lender to contact you?",
+      "fields": [
+        {
+          "id": "first_name",
+          "label": "First name",
+          "required": true
+        },
+        {
+          "id": "phone",
+          "label": "Phone number",
+          "required": true
+        },
+        {
+          "id": "parish",
+          "label": "Parish",
+          "required": true,
+          "prefill_from": "result_screen.parish_filter"
+        }
+      ],
+      "consent": {
+        "type": "checkbox",
+        "required": true,
+        "text": "I agree to share these details with {lender} so they can contact me about financing. They will not be used for anything else."
+      },
+      "decline_label": "No thanks, just show my result",
+      "verify": [
+        "DBJ legal team to confirm consent wording and data handling under Jamaica's data protection law.",
+        "Which partners will accept and act on referrals."
+      ]
+    },
+    "optional_demographics": {
+      "enabled": false,
+      "enable_when": "DBJ confirms it has programmes set aside for women or young business owners.",
+      "prompt": "Some programmes are set aside for women or young business owners. Would you like us to check?",
+      "fields": [
+        {
+          "id": "woman_owned",
+          "label": "The business is owned or led by a woman",
+          "type": "yes_no_skip"
+        },
+        {
+          "id": "owner_under_35",
+          "label": "The owner is under 35",
+          "type": "yes_no_skip"
+        }
+      ],
+      "verify": [
+        "Whether any such programmes exist and their exact criteria, including the age limit."
+      ]
+    },
+    "anonymous_insights": {
+      "purpose": "Show DBJ where demand is, with no identity attached.",
+      "collect": [
+        "parish",
+        "sector",
+        "purpose",
+        "stage",
+        "amount band",
+        "matched programme",
+        "no-match reason"
+      ],
+      "never_collect": [
+        "name",
+        "phone",
+        "email",
+        "TRN",
+        "address",
+        "free-text answers"
+      ],
+      "enabled": false,
+      "note": "Roadmap item. If switched on, say so on the welcome screen."
+    },
+    "never_ask": [
+      "TRN",
+      "ID number",
+      "date of birth",
+      "home address",
+      "bank account details",
+      "income or credit score"
+    ]
+  },
+  "also_available": [
+    {
+      "id": "msme_restoration_grant",
+      "name": "MSME Restoration Grant",
+      "label": "Government grant, also available",
+      "provider": "Ministry of Industry, Investment and Commerce (MIIC). Not DBJ money.",
+      "plain_summary": "A grant, not a loan, for businesses and self-employed people whose stock, tools, equipment or premises were damaged by Hurricane Melissa. It does not have to be repaid.",
+      "schemes": [
+        {
+          "id": "fasst_biz",
+          "name": "FASST Biz Grant",
+          "max_value_jmd": 350000,
+          "for": "Micro and small businesses with damage to stock, premises, tools or equipment"
+        },
+        {
+          "id": "tools_of_trade",
+          "name": "Tools of Trade Grant",
+          "max_value_jmd": 100000,
+          "for": "Self-employed people who need to replace damaged or lost stock, tools or equipment"
+        }
+      ],
+      "show_as": "A separate card under the loan result, and on the Get formal screen.",
+      "apply": "https://melissabizrelief.miic.gov.jm/",
+      "verify": [
+        "Whether applications are still open.",
+        "Whether registration is required for each scheme.",
+        "Whether a business can receive the grant alongside a DBJ-funded loan.",
+        "DBJ is comfortable with a non-DBJ programme appearing in the finder."
+      ],
+      "sources": [
+        "https://www.miic.gov.jm/miic-launches-j500-million-msme-grant-restorationprogramme-applications-now-open/",
+        "https://payout.gov.jm/",
+        "https://jis.gov.jm/restoration-grant-programme-launched-to-assist-msmes-affected-by-hurricane-melissa/"
+      ],
+      "when": [
+        {
+          "field": "hurricane_impact",
+          "op": "is_true"
+        }
+      ],
+      "verified": false,
+      "last_checked": "2026-12-02"
+    }
+  ],
+  "get_formal": {
+    "title": "Get formal",
+    "intro": "You are closer than you think. Lenders need a few things in place first. Tick them off, and the options below are ready for you.",
+    "behaviour": "Shown ABOVE the result, not instead of it. The result is headed 'What may fit once these are in place'. No dead end.",
+    "return_to_result": true,
+    "checklist": [
+      {
+        "id": "trn",
+        "label": "Get your Taxpayer Registration Number (TRN), if you do not have one",
+        "where": "Tax Administration Jamaica"
+      },
+      {
+        "id": "register",
+        "label": "Register your business name",
+        "where": "Companies Office of Jamaica"
+      },
+      {
+        "id": "tcl",
+        "label": "Get your Tax Compliance Letter",
+        "where": "Tax Administration Jamaica",
+        "note": "Registering a business name does not come with one. Lenders ask for it."
+      },
+      {
+        "id": "records",
+        "label": "Gather proof you have been trading: sales book, receipts, supplier invoices, partner plan record"
+      },
+      {
+        "id": "account",
+        "label": "Open an account with a credit union or bank, if you do not have one",
+        "optional": true
+      }
+    ],
+    "encouragement": "Your years of trading still count. Bring your records to show them.",
+    "also_show": [
+      "msme_restoration_grant",
+      "vta"
+    ],
+    "verify": [
+      "Exact steps, cost and time for business name registration and the Tax Compliance Letter.",
+      "Which lenders accept trading history from before registration, and what proof they accept."
+    ],
+    "when": [
+      {
+        "field": "registered",
+        "op": "is_false"
+      }
+    ]
+  },
+  "i18n": {
+    "default": "en",
+    "planned": [
+      "fr",
+      "ht",
+      "es"
+    ],
+    "pattern": "Any user-facing text field may be a string, or an object keyed by language code, e.g. {\"en\":\"...\",\"ht\":\"...\"}. Read with a helper: t(field, lang)."
+  },
+  "matcher": {
+    "summary": "Deterministic. Plain code evaluates conditions; no AI decides eligibility.",
+    "answers_shape": {
+      "purposes": "list of purpose values",
+      "sector": "sector value (never 'other'; store the sub-choice)",
+      "months_trading": "number",
+      "registered": "boolean",
+      "amount_min": "number or null",
+      "amount_max": "number or null",
+      "hurricane_impact": "boolean",
+      "money_handling": "list, may be empty",
+      "parish": "string or null"
+    },
+    "ops": {
+      "eq": "equals",
+      "ne": "not equals",
+      "lt": "less than",
+      "lte": "at most",
+      "gte": "at least",
+      "in": "answer is one of value[]",
+      "any_in": "answer list shares an item with value[]",
+      "none_in": "answer list shares no item with value[]",
+      "is_true": "answer is true",
+      "is_false": "answer is false"
+    },
+    "null_rule": "If the answer is null (Not sure yet, Prefer not to say), the condition passes.",
+    "steps": [
+      "1. For each programme, evaluate every condition in eligibility. All pass = match. Fail only on 'soft' conditions = possible match (show with the failed item as 'check this with the lender').",
+      "2. Sort matches by priority (lowest number first). First = best match, second = runner-up.",
+      "3. If registered is false: show get_formal above the results, then run step 1 again with registered treated as true, and head those results 'What may fit once these are in place'.",
+      "4. Attach add_ons, also_available and routing whose 'when' passes.",
+      "5. No matches: show the first no_match_paths entry whose 'when' passes."
+    ],
+    "ai_role": "Claude may (a) map a free-text answer to an option value, (b) rewrite why_it_fits in plain language from the matched conditions. It must not add programmes, figures or eligibility claims that are not in this file.",
+    "verified_by": "All five test_cases passed against a reference matcher on 2026-12-02."
+  },
+  "test_cases": [
+    {
+      "id": "marcia",
+      "story": "Baker, St. Elizabeth, trading 11 years, just registered, lost roof and oven to Melissa, needs about J$2M, uses a credit union.",
+      "answers": {
+        "purposes": [
+          "recover",
+          "equipment"
+        ],
+        "sector": "food_agro",
+        "months_trading": 96,
+        "registered": true,
+        "amount_min": 500000,
+        "amount_max": 5000000,
+        "hurricane_impact": true,
+        "money_handling": [
+          "credit_union",
+          "cash"
+        ],
+        "parish": "St. Elizabeth"
+      },
+      "expect": {
+        "best_match": "m5_recovery",
+        "runner_up": "orbit",
+        "add_ons": [
+          "cef"
+        ],
+        "also_available": [
+          "msme_restoration_grant"
+        ],
+        "routing": "mfi_first",
+        "get_formal": false
+      }
+    },
+    {
+      "id": "unregistered_vendor",
+      "story": "Market vendor, trading 4 years, not registered, cash and partner plan, hurricane damage, needs under J$500,000.",
+      "answers": {
+        "purposes": [
+          "recover",
+          "working_capital"
+        ],
+        "sector": "distribution_retail",
+        "months_trading": 42,
+        "registered": false,
+        "amount_min": 0,
+        "amount_max": 500000,
+        "hurricane_impact": true,
+        "money_handling": [
+          "cash",
+          "partner_plan"
+        ],
+        "parish": "Westmoreland"
+      },
+      "expect": {
+        "get_formal": true,
+        "provisional_best_match": "m5_recovery",
+        "also_available": [
+          "msme_restoration_grant"
+        ],
+        "dead_end": false
+      }
+    },
+    {
+      "id": "welder",
+      "story": "Registered welder, 3 years, needs tools, J$400,000, no hurricane damage.",
+      "answers": {
+        "purposes": [
+          "tools"
+        ],
+        "sector": "trades",
+        "months_trading": 42,
+        "registered": true,
+        "amount_min": 0,
+        "amount_max": 500000,
+        "hurricane_impact": false,
+        "money_handling": [
+          "bank"
+        ],
+        "parish": null
+      },
+      "expect": {
+        "best_match": "tool_loan",
+        "also_available": []
+      }
+    },
+    {
+      "id": "new_idea",
+      "story": "Has not started yet, wants help with a plan.",
+      "answers": {
+        "purposes": [
+          "skills"
+        ],
+        "sector": "services_other",
+        "months_trading": 0,
+        "registered": false,
+        "amount_min": null,
+        "amount_max": null,
+        "hurricane_impact": false,
+        "money_handling": [],
+        "parish": null
+      },
+      "expect": {
+        "get_formal": true,
+        "provisional_best_match": "vta",
+        "dead_end": false
+      }
+    },
+    {
+      "id": "unsure_everything",
+      "story": "Registered farmer, 6 years, taps Not sure yet and Prefer not to say.",
+      "answers": {
+        "purposes": [
+          "expand"
+        ],
+        "sector": "agriculture",
+        "months_trading": 96,
+        "registered": true,
+        "amount_min": null,
+        "amount_max": null,
+        "hurricane_impact": false,
+        "money_handling": [],
+        "parish": null
+      },
+      "expect": {
+        "best_match": "orbit",
+        "runner_up": "agribiz",
+        "error": false
+      }
+    }
+  ]
+}

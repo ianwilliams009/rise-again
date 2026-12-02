@@ -1,0 +1,45 @@
+# Build Back (Rise Again)
+
+A phone-first finder that helps Jamaican micro and small business owners see which DBJ financing programmes they may be eligible for, and where to go next. Six tap-only questions, about two minutes, no name needed.
+
+Key files:
+- `data/programmes.json`: every programme, rule, question, partner and piece of result text. It is the single source of truth.
+- `docs/brief.md`: the project brief (not yet added).
+
+## Rules
+
+### Content and wording
+- Always say "you may be eligible". Never say "you qualify", "approved", "guaranteed" or anything similar.
+- A lender makes every credit decision. Every result screen shows the reminder: "This is a guide, not an approval. The lender makes the decision."
+- Items with `verified: false` show the badge "To be confirmed with DBJ".
+- Do not show the M5 minimum loan size until DBJ confirms it. Use 8% fixed for M5, stated as applying to the Refinance and Reboot tracks only.
+
+### Programme rules come from the JSON
+- Never hard-code programmes, amounts, rates, sectors, partners or eligibility rules in code. Read them from `data/programmes.json`.
+- One settings file per country (`jm.json` pattern). No country rules in code.
+- The matcher is deterministic plain code that follows `matcher.steps`, `matcher.ops` and `matcher.null_rule`. No AI decides eligibility.
+- AI may only map a free-text answer to an option value, or rewrite `why_it_fits` in plain language. It must not add programmes, figures or eligibility claims that are not in the JSON.
+- `rules_reference` is background for humans. Code reads `eligibility` and `when`.
+- The `test_cases` in the JSON must keep passing. Run them after any change to the matcher or the data.
+
+### Questions
+- Tap-only: every question is answered by tapping an option. Free text is optional and never required.
+- "Not sure yet" and "Prefer not to say" (null answers) must never cause an error or a no-match.
+- `money_handling` changes which lender is suggested first. It never excludes a programme.
+- Time-in-business rules use `months_trading`, not time since registration.
+- Unregistered users see the Get formal checklist above a provisional result. Never a dead end.
+
+### Personal data
+- No personal data is collected. Nothing is asked before the result, and answers are not saved.
+- Never ask for anything in `personal_data.never_ask` (TRN, ID number, date of birth, home address, bank details, income or credit score).
+- The features under `personal_data` (contact step, demographics, anonymous insights) stay off by default. The finder must work fully with them off.
+- Use made-up (synthetic) data only, in demos, tests and screenshots. Never store real personal data.
+
+### Phone-first and weak signal
+- Design for a small phone screen first: large tap targets, one question per screen, short plain sentences.
+- Must work on weak or patchy signal: small page weight, no heavy frameworks or large images, works offline once loaded, and degrades gracefully when the network drops.
+- The matcher runs on the device. Getting a result needs no server round trip.
+
+### Language
+- English first.
+- Keep all user-facing text in one place so it can be translated later (planned: fr, ht, es). Any text field may be a string or an object keyed by language code, read through a `t(field, lang)` helper. No user-facing strings scattered through the code.
