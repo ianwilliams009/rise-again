@@ -1547,6 +1547,51 @@
       "msme_restoration_grant",
       "vta"
     ],
+    "support": {
+      "heading": "Get free help to get formal",
+      "intro": "These organisations help small businesses register, keep records and write a business plan. Send one of them a message from your own phone, filled in from your answers. You choose who to send it to, and you tap send.",
+      "send_note": "The app opens a draft in your own email or WhatsApp. It sends nothing itself.",
+      "partners": [
+        {
+          "id": "jbdc",
+          "name": "Jamaica Business Development Corporation (JBDC)",
+          "helps_with": "Help with business registration, record keeping, business plans and training for micro and small businesses.",
+          "email": null,
+          "whatsapp": null,
+          "website": "https://www.jbdc.net",
+          "verified": false
+        }
+      ],
+      "draft": {
+        "subject": "Help to get my business registered",
+        "greeting": "Hello {org},",
+        "intro": "I run a small business that is not registered yet. I would like help to get formal so I can apply for DBJ financing.",
+        "programmes_line": "The Rise and Thrive guide says I may be eligible for {programmes} once my business is registered.",
+        "about_heading": "About my business:",
+        "fields": {
+          "sector": "Type of business",
+          "trading_time": "Trading for",
+          "money_handling": "How I manage money",
+          "amount_jmd": "Financing needed",
+          "purpose": "Needed for"
+        },
+        "done_heading": "Steps I have done:",
+        "todo_heading": "Steps I need help with:",
+        "contact_heading": "Please contact me:",
+        "contact_lines": [
+          "Name: {name}",
+          "Phone: {phone}"
+        ],
+        "closing": "Thank you.",
+        "joiner": " and "
+      },
+      "note": "Formalisation support, not lenders. Same rules as lender drafts: the person sends from their own app, one organisation at a time; the app sends and keeps nothing. Name and phone go only into the email draft, never into the WhatsApp text. Emails and WhatsApp numbers stay null until confirmed.",
+      "verify": [
+        "Is DBJ happy to refer informal businesses to JBDC, or does it prefer another formalisation partner?",
+        "The right JBDC email address and WhatsApp number for these enquiries.",
+        "Other organisations to list (for example business associations or parish business centres)."
+      ]
+    },
     "verify": [
       "Exact steps, cost and time for business name registration and the Tax Compliance Letter.",
       "Which lenders accept trading history from before registration, and what proof they accept."

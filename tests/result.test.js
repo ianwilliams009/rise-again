@@ -201,3 +201,65 @@ describe("name and phone in the email (optional, never stored)", () => {
     assert.equal(shareText.length, 3);
   });
 });
+
+describe("help to get formal (support organisations)", async () => {
+  const { supportPartners, supportDraft, whatsappTo, mailtoLink } = await import("../src/result.js");
+  // A made-up unregistered vendor (test case unregistered_vendor).
+  const selections = { purpose: ["recover", "working_capital"], sector: "distribution_retail", trading_time: 42,
+    stage: "unregistered", amount_jmd: "b1", money_handling: ["cash", "partner_plan"] };
+  const result = match(settings, tc("unregistered_vendor"));
+  const org = supportPartners(settings)[0];
+
+  test("JBDC is listed, unconfirmed, with no email or number until DBJ confirms", () => {
+    assert.equal(org.id, "jbdc");
+    assert.equal(org.verified, false);
+    assert.equal(org.email, null);
+    assert.equal(org.whatsapp, null);
+  });
+
+  test("the email names the organisation and the provisional programmes, with 'may be eligible'", () => {
+    assert.ok(result.provisional && result.best_match);
+    const d = supportDraft(settings, { result, selections, org, tr });
+    assert.match(d.body, /^Hello Jamaica Business Development Corporation \(JBDC\),/);
+    assert.match(d.body, new RegExp(`may be eligible for ${tr.text(result.best_match.name)}`));
+    assert.match(d.body, /Type of business: /);
+    assert.match(d.body, /\nName: \nPhone: \n/);
+    assert.doesNotMatch(d.subject + d.body, /qualif|approved/i);
+    assert.equal(d.to, "");
+  });
+
+  test("ticked steps are listed as done, the rest as needing help", () => {
+    const d = supportDraft(settings, { result, selections, org, tr, ticks: new Set(["records"]) });
+    const [doneBlock, todoBlock] = d.body.split("Steps I need help with:");
+    assert.match(doneBlock, /Steps I have done:\n- Gather proof/);
+    assert.match(todoBlock, /Register your business name/);
+    assert.doesNotMatch(todoBlock, /Gather proof/);
+  });
+
+  test("name and phone go into the email, never the WhatsApp text", () => {
+    const contact = { name: "Test Vendor", phone: "876-555-0199" };
+    const email = supportDraft(settings, { result, selections, org, tr, contact });
+    assert.match(email.body, /Name: Test Vendor\nPhone: 876-555-0199/);
+    const wa = supportDraft(settings, { result, selections, org, tr, contact, channel: "whatsapp" });
+    assert.doesNotMatch(wa.body, /Test Vendor|555-0199|Name:|Phone:/);
+  });
+
+  test("works with no programmes and no answers", () => {
+    const d = supportDraft(settings, { result: { best_match: null }, org, tr });
+    assert.doesNotMatch(d.body, /may be eligible for/);
+    assert.match(d.body, /Steps I need help with:/);
+  });
+
+  test("links open a draft only: mailto and WhatsApp", () => {
+    const d = supportDraft(settings, { result, selections, org, tr });
+    assert.match(mailtoLink(d), /^mailto:\?subject=/);
+    assert.match(whatsappTo(null, "hi"), /^https:\/\/wa\.me\/\?text=hi$/);
+    assert.equal(whatsappTo("+1 (876) 555-0100", "hi"), "https://wa.me/18765550100?text=hi");
+  });
+
+  test("the draft never asks for anything on the never_ask list", () => {
+    const d = settings.get_formal.support.draft;
+    const asked = [...Object.values(d.fields), ...d.contact_lines].join(" ").toLowerCase();
+    for (const item of settings.personal_data.never_ask) assert.ok(!asked.includes(item.toLowerCase()), item);
+  });
+});

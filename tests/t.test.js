@@ -130,7 +130,7 @@ describe("text files", () => {
       ({ name, label, plain_summary, schemes }))],
     ["no_match_paths", settings.no_match_paths.map(({ message }) => message)],
     ["result_screen", settings.result_screen],
-    ["get_formal", settings.get_formal],
+    ["get_formal", { ...settings.get_formal, support: { ...settings.get_formal.support, note: undefined, verify: undefined } }],
     ["typical_documents", settings.typical_documents],
   ];
 

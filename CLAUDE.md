@@ -44,6 +44,7 @@ Key files:
 - Use made-up (synthetic) data only, in demos, tests and screenshots. Never store real personal data.
 - Contacting a lender is always done by the person, one lender at a time: Send to WhatsApp and Email open a draft in their own app, and they tap send. The app never sends anything, never BCCs several lenders, and never auto-sends leads. Real referrals wait for the contact step in `personal_data.optional_contact_step` and its conditions.
 - On the first Email tap, the person may type their name and phone (both optional, skippable) to fill in the drafts. These are the only typed fields in the app. They live in memory only (`state.contact`): never written to storage, never sent by the app, never in the WhatsApp text or any statistics, and cleared on Start again or reload. Never ask for email address here; the email goes from their own account.
+- Unregistered users can also message a support organisation (JBDC first) for help to get formal, from `get_formal.support`. Same rules as lenders: a draft in their own email or WhatsApp, one organisation at a time, name and phone only in the email. Support emails and WhatsApp numbers stay `null` until DBJ confirms them.
 - Lender email addresses live in `partners.list[].email`, `null` until DBJ confirms them; with `null`, the draft opens with To blank.
 
 ### Phone-first and weak signal

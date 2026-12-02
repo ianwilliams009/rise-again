@@ -171,3 +171,62 @@ export function mailtoLink({ to = "", subject, body }) {
   const q = `subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   return `mailto:${encodeURIComponent(to).replace(/%40/g, "@")}?${q}`;
 }
+
+// ---------------------------------------------------------------------------
+// Help to get formal: a message to a support organisation (for example JBDC)
+// from get_formal.support. Same rules as lender emails: the person sends it
+// from their own app, to one organisation at a time; the app sends nothing.
+// ---------------------------------------------------------------------------
+
+/** Support organisations to show on the Get formal panel. */
+export const supportPartners = (settings) => settings.get_formal?.support?.partners ?? [];
+
+/**
+ * The message for one support organisation.
+ * channel "email": includes the optional name and phone lines.
+ * channel "whatsapp": never includes name or phone (WhatsApp shows who sent it).
+ * ticks: Set of Get formal checklist ids the person has ticked.
+ */
+export function supportDraft(settings, { result, selections = {}, ticks = new Set(), org, contact = null, tr, channel = "email" }) {
+  const d = settings.get_formal.support.draft;
+  const { name, phone } = cleanContact(contact);
+  const vars = { org: org.name, name, phone };
+
+  const names = [result?.best_match, result?.runner_up].filter(Boolean).map((m) => tr.text(m.name));
+  const programmes = names.join(tr.text(d.joiner ?? " and "));
+
+  const about = Object.entries(d.fields ?? {})
+    .map(([qid, label]) => [tr.text(label), choiceLabel(settings, qid, selections[qid], tr)])
+    .filter(([, value]) => value)
+    .map(([label, value]) => `- ${label}: ${value}`);
+  const steps = settings.get_formal.checklist ?? [];
+  const done = steps.filter((s) => ticks.has(s.id)).map((s) => `- ${tr.text(s.label)}`);
+  const todo = steps.filter((s) => !ticks.has(s.id)).map((s) => `- ${tr.text(s.label)}`);
+
+  const lines = [
+    tr.text(d.greeting, vars),
+    "",
+    tr.text(d.intro, vars),
+    ...(names.length ? [tr.text(d.programmes_line, { programmes })] : []),
+    ...(about.length ? ["", tr.text(d.about_heading), ...about] : []),
+    ...(done.length ? ["", tr.text(d.done_heading), ...done] : []),
+    ...(todo.length ? ["", tr.text(d.todo_heading), ...todo] : []),
+    ...(channel === "email"
+      ? ["", tr.text(d.contact_heading), ...(d.contact_lines ?? []).map((l) => tr.text(l, vars))]
+      : []),
+    "",
+    tr.text(d.closing),
+  ];
+  return { to: org.email ?? "", subject: tr.text(d.subject, vars), body: lines.join("\n") };
+}
+
+/**
+ * A WhatsApp link with the text filled in. With a number, it opens a chat with
+ * that number; without one, the person picks who to send it to.
+ */
+export function whatsappTo(number, text) {
+  const digits = String(number ?? "").replace(/\D/g, "");
+  return digits
+    ? `https://wa.me/${digits}?text=${encodeURIComponent(text)}`
+    : whatsappLink(text);
+}

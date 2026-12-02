@@ -100,6 +100,11 @@
     "landing_start_bar": "Start: six quick questions",
     "landing_install": "Add to home screen",
     "landing_install_note": "Opens like an app, even with no signal.",
-    "landing_programmes_scroll": "Swipe to see more"
+    "landing_programmes_scroll": "Swipe to see more",
+    "support_email": "Email",
+    "support_whatsapp": "WhatsApp",
+    "support_email_label": "Email {org}",
+    "support_whatsapp_label": "Send to {org} on WhatsApp",
+    "support_website": "Website"
   }
 }

@@ -351,3 +351,8 @@ main.home { max-width: none; padding: 0; display: block; }
   .splash, .splash-sun, .splash-arrow, .splash-dots i { animation: none; transition: none; }
   .splash-arrow { stroke-dashoffset: 0; }
 }
+
+/* Help to get formal (support organisations) */
+.support-card .badge { margin-bottom: 8px; }
+.support-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.support-actions .email-link { flex: 1; }

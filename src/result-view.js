@@ -6,7 +6,7 @@ import { h, external } from "./dom.js";
 import { allPass } from "./matcher.js";
 import {
   programmeById, alsoById, partnersFor, documentsFor, termsFor, getFormalExtras, shareText, whatsappLink,
-  emailDraft, mailtoLink, cleanContact,
+  emailDraft, mailtoLink, cleanContact, supportPartners, supportDraft, whatsappTo,
 } from "./result.js";
 
 /**
@@ -328,12 +328,66 @@ function getFormalPanel(ctx) {
     progress,
     h("ul", { class: "options" }, items),
     h("p", { class: "note" }, tr.text(gf.encouragement)),
+    supportBlock(ctx),
     extras,
     h("button", {
       class: "primary",
       onclick: () => document.getElementById("results-heading")?.scrollIntoView({ behavior: "smooth" }),
     }, tr.ui("get_formal_see_options")),
   );
+}
+
+/**
+ * Help to get formal: one card per support organisation (get_formal.support),
+ * each with Email and WhatsApp buttons that open a draft in the person's own
+ * app. Built when tapped, so it lists the checklist steps ticked by then.
+ */
+function supportBlock(ctx) {
+  const { settings, tr, result, state } = ctx;
+  const support = settings.get_formal.support;
+  const orgs = supportPartners(settings);
+  if (!support || !orgs.length) return null;
+
+  const draft = (org, channel) => supportDraft(settings, {
+    result, selections: state.selections, ticks: state.ticks, org, contact: state.contact, tr, channel,
+  });
+
+  const card = (org) => {
+    const email = h("a", {
+      class: "email-link",
+      href: mailtoLink(draft(org, "email")),
+      "aria-label": tr.ui("support_email_label", { org: tr.text(org.name) }),
+      onclick: (e) => {
+        if (state.contactDecided) {
+          e.currentTarget.href = mailtoLink(draft(org, "email"));
+          return;
+        }
+        // First Email tap: offer to fill in name and phone, then open the draft.
+        e.preventDefault();
+        openContactSheet(ctx, () => { window.location.href = mailtoLink(draft(org, "email")); });
+      },
+    }, tr.ui("support_email"));
+    const whatsapp = h("a", {
+      class: "email-link",
+      href: whatsappTo(org.whatsapp, draft(org, "whatsapp").body),
+      target: "_blank", rel: "noopener noreferrer",
+      "aria-label": tr.ui("support_whatsapp_label", { org: tr.text(org.name) }),
+      onclick: (e) => { e.currentTarget.href = whatsappTo(org.whatsapp, draft(org, "whatsapp").body); },
+    }, tr.ui("support_whatsapp"));
+
+    return h("div", { class: "card support-card" },
+      h("h3", {}, tr.text(org.name)),
+      badge(ctx, org),
+      h("p", { class: "small" }, tr.text(org.helps_with)),
+      org.website ? h("p", { class: "small" }, external(org.website, tr.ui("support_website"))) : null,
+      h("div", { class: "support-actions" }, email, whatsapp));
+  };
+
+  return h("section", { class: "support" },
+    h("h2", { class: "section-title" }, tr.text(support.heading)),
+    h("p", {}, tr.text(support.intro)),
+    orgs.map(card),
+    h("p", { class: "small muted" }, tr.text(support.send_note)));
 }
 
 function noMatchSection(ctx) {
