@@ -1,0 +1,86 @@
+{
+  "meta": {
+    "purpose": "Interface text for Build Back: buttons, headings and status messages that are the same in every country. Programme, question and result text lives in the country settings file (data/programmes.json).",
+    "translate": "Each value may be a string (English) or an object keyed by language code, e.g. {\"en\": \"Back\", \"ht\": \"Retounen\"}. Keep {placeholders} as they are.",
+    "wording": "Say 'you may be eligible'. Never 'you qualify' or 'approved'. A lender makes every credit decision."
+  },
+  "strings": {
+    "app_name": "Build Back",
+    "currency_symbol": "J$",
+    "number_locale": "en-JM",
+    "amount_millions": "{symbol}{n} million",
+
+    "nav_back": "Back",
+    "nav_continue": "Continue",
+    "nav_skip": "Skip",
+    "nav_progress": "Question {n} of {total}",
+    "nav_progress_label": "Progress",
+
+    "question_choose_one": "Choose one.",
+    "question_choose_any": "Choose all that apply, then tap Continue.",
+    "question_other_heading": "Which is closest?",
+    "question_free_text_toggle": "Something else? Type it here",
+    "question_free_text_placeholder": "Tell us in a few words",
+    "question_free_text_note": "Optional. We use this only to pick the closest option, and we do not save it.",
+
+    "result_loading": "Checking your options…",
+    "result_heading": "Your options",
+    "result_heading_provisional": "What may fit once these are in place",
+    "result_best_match": "Best place to start",
+    "result_why_it_fits": "Why it may fit",
+    "result_runner_up": "Also worth asking about",
+    "result_others": "Other options",
+    "result_also_available": "Also available",
+    "result_where_to_go": "Where to go",
+    "result_what_to_bring": "What to bring",
+    "result_what_to_say": "What to say at the lender",
+    "result_heads_up": "Good to know",
+    "result_sources": "Where this information comes from",
+    "result_last_checked": "Last checked {date}",
+
+    "status_possible": "You may be eligible. Check these with the lender:",
+    "status_needs_registration": "Once your business is registered",
+    "status_available_now": "You can ask about this now",
+
+    "terms_max_loan": "Up to {amount}",
+    "terms_value_range": "{min} to {max}",
+    "terms_rate": "{rate}% interest",
+    "terms_rate_range": "{min}% to {max}% interest",
+    "terms_tenure": "Repay over up to {years} years",
+    "terms_moratorium": "Up to {months} months before repayments start",
+    "terms_tracks": "Ways to use it",
+
+    "guarantee_heading": "No security? Ask about the guarantee",
+    "guarantee_tier": "{label}: may cover up to {pct}% of a loan up to {amount}",
+
+    "grant_heading": "Grant, does not have to be repaid",
+    "grant_scheme": "{name}: up to {amount}",
+    "grant_not_dbj": "This is a government grant, not a DBJ programme.",
+    "grant_apply": "Apply online",
+
+    "where_routing_heading": "For smaller amounts",
+    "where_parish_any": "All parishes",
+    "where_lender_kind_bank": "Banks",
+    "where_lender_kind_credit_union": "Credit unions",
+    "where_lender_kind_microfinance": "Microfinance lenders",
+    "where_no_lenders": "We do not have lenders listed for this parish yet. Any lender below may still be able to help.",
+
+    "get_formal_tick": "Done",
+    "get_formal_where": "Where: {place}",
+    "get_formal_optional": "Optional",
+    "get_formal_see_options": "See what may fit",
+
+    "no_match_heading": "Next steps",
+    "no_match_contact": "Contact DBJ",
+
+    "share_text_intro": "My Build Back result:",
+    "share_text_reminder": "This is a guide, not an approval.",
+
+    "network_offline": "You are offline. The finder still works, and nothing is lost.",
+    "network_back_online": "Back online.",
+    "network_load_failed": "We could not load the finder. Check your signal and try again.",
+    "network_retry": "Try again",
+
+    "lang_label": "Language"
+  }
+}

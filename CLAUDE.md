@@ -4,6 +4,9 @@ A phone-first finder that helps Jamaican micro and small business owners see whi
 
 Key files:
 - `data/programmes.json`: every programme, rule, question, partner and piece of result text. It is the single source of truth.
+- `data/ui.json`: interface text (buttons, headings, status messages) that is the same in every country.
+- `src/matcher.js`: the deterministic matcher. `src/t.js`: text helpers (`t`, `createTranslator`, `formatJMD`).
+- `tests/`: run with `npm test` (Node's built-in runner, no dependencies).
 - `docs/brief.md`: the project brief (not yet added).
 
 ## Rules
@@ -42,4 +45,5 @@ Key files:
 
 ### Language
 - English first.
-- Keep all user-facing text in one place so it can be translated later (planned: fr, ht, es). Any text field may be a string or an object keyed by language code, read through a `t(field, lang)` helper. No user-facing strings scattered through the code.
+- Keep all user-facing text out of the code so it can be translated later (planned: fr, ht, es). Programme, question and result text goes in `data/programmes.json`; interface text goes in `data/ui.json`. No user-facing strings in `src/`.
+- Any text field may be a string or an object keyed by language code. Read every field through `t()`, or through `ui()`, `text()` and `money()` from `createTranslator`.
