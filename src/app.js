@@ -28,9 +28,43 @@ const state = {
   contactDecided: false, // filled in or skipped, so later Email taps go straight through
 };
 
+// ---------------------------------------------------------------------------
+// Screen transitions. Forward slides in from the right, Back from the left;
+// home and result fade up. Only when the screen changes, not when an answer
+// is ticked. Off when the phone asks for reduced motion.
+// ---------------------------------------------------------------------------
+
+let direction = "forward"; // "forward" | "back" | "fade"
+let lastScreen = null;
+let running = []; // animations started by animateIn()
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const EASE = "cubic-bezier(.2,.8,.2,1)";
+
+function animateIn() {
+  if (reduceMotion.matches || typeof app.animate !== "function") return;
+  // A quick tapper can outrun an animation: stop the old ones first.
+  running.forEach((anim) => anim.cancel());
+  running = [];
+  const fade = direction === "fade" || state.screen !== "question";
+  const from = fade ? "translateY(12px)" : `translateX(${direction === "back" ? -28 : 28}px)`;
+  running.push(app.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: "none" }],
+    { duration: fade ? 320 : 260, easing: EASE }));
+  // Result: let the cards arrive one after another.
+  if (state.screen === "result") {
+    [...app.children].slice(0, 10).forEach((el, i) => {
+      running.push(el.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }],
+        { duration: 360, delay: 60 + i * 55, easing: EASE, fill: "backwards" }));
+    });
+  }
+}
+
 function show(...nodes) {
   app.classList.toggle("home", state.screen === "welcome");
   app.replaceChildren(...nodes);
+  const screenKey = `${state.screen}:${state.index}:${state.subOpen}`;
+  if (screenKey !== lastScreen && lastScreen !== null) animateIn();
+  lastScreen = screenKey;
+  direction = "forward";
   // Move focus to the heading so screen readers announce the new screen.
   const heading = app.querySelector("h1, h2");
   if (heading) {
@@ -57,6 +91,7 @@ function go(screen, index = 0, { replace = false } = {}) {
 
 window.addEventListener("popstate", (e) => {
   const s = e.state ?? { screen: "welcome", index: 0 };
+  direction = "back";
   state.screen = s.screen;
   state.index = s.index;
   state.subOpen = false;
@@ -72,6 +107,7 @@ function next() {
 function back() {
   if (state.subOpen) {
     state.subOpen = false;
+    direction = "back";
     render();
   } else {
     history.back();
@@ -84,6 +120,7 @@ function startAgain() {
   state.ticks = new Set();
   state.contact = null;
   state.contactDecided = false;
+  direction = "fade";
   go("welcome", 0);
 }
 

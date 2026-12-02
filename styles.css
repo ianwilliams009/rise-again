@@ -388,3 +388,23 @@ main.home { max-width: none; padding: 0; display: block; }
 @media (prefers-reduced-motion: reduce) {
   .splash-dbj { animation: none; opacity: 0.95; }
 }
+
+/* ---- Polish: tap feedback and smooth state changes ---- */
+.option, .primary, .secondary, .email-link {
+  transition: transform 0.12s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+.option:active, .primary:not(:disabled):active, .secondary:active, .email-link:active { transform: scale(0.97); }
+.option .mark { transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease; }
+.start-bar { animation: bar-up 0.3s cubic-bezier(.2,.8,.2,1); }
+@keyframes bar-up { from { transform: translateY(100%); } }
+.sheet[open] { animation: sheet-up 0.32s cubic-bezier(.2,.8,.2,1); }
+.sheet[open]::backdrop { animation: fade 0.32s ease; }
+@keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } }
+@keyframes fade { from { opacity: 0; } }
+details.card > summary ~ * { animation: fade 0.25s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .option, .primary, .secondary, .email-link, .option .mark { transition: none; }
+  .option:active, .primary:active, .secondary:active, .email-link:active { transform: none; }
+  .start-bar, .sheet[open], .sheet[open]::backdrop, details.card > summary ~ * { animation: none; }
+}
