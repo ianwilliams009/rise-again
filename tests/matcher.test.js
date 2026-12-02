@@ -189,3 +189,50 @@ describe("guarantee tier", () => {
     assert.equal(tier(6, 0, 500000), undefined);
   });
 });
+
+describe("ranking and loan caps", () => {
+  const all = (r) => [r.best_match, r.runner_up, ...r.others].filter(Boolean);
+
+  test("a full match ranks above a possible one", () => {
+    // Creative business hit by the hurricane: ORBIT fits fully, M5's sector is to be confirmed.
+    const r = match(settings, { ...base, sector: "creative", purposes: ["recover", "equipment"], hurricane_impact: true });
+    assert.equal(r.best_match.id, "orbit");
+    assert.equal(r.best_match.status, "match");
+    const m5 = all(r).find((m) => m.id === "m5_recovery");
+    assert.equal(m5.status, "possible");
+    for (const m of all(r).filter((x) => x.status === "match")) {
+      assert.ok(all(r).indexOf(m) < all(r).indexOf(m5), `${m.id} should rank above M5`);
+    }
+  });
+
+  const food = { ...base, sector: "food_agro", purposes: ["equipment"] };
+  const over30 = { amount_min: 30000000, amount_max: null }; // "Over J$30 million"
+  const upTo30 = { amount_min: 10000000, amount_max: 30000000 }; // "J$10 million to J$30 million"
+
+  test("'Over J$30 million' does not fit a J$30 million cap", () => {
+    const r = match(settings, { ...food, ...over30 });
+    const ids = all(r).map((m) => m.id);
+    assert.ok(!ids.includes("orbit"), "ORBIT stops at J$30 million");
+    assert.ok(ids.includes("agribiz"), "AgriBiz goes to J$40 million");
+    assert.deepEqual(r.add_ons, [], "the guarantee stops at J$30 million");
+  });
+
+  test("'J$10 million to J$30 million' still fits a J$30 million cap", () => {
+    const r = match(settings, { ...food, ...upTo30 });
+    assert.ok(all(r).some((m) => m.id === "orbit"));
+    assert.deepEqual(r.add_ons.map((a) => a.id), ["cef"]);
+  });
+
+  test("'Over J$30 million' can still fit M5, which lends up to J$50 million", () => {
+    const r = match(settings, { ...food, ...over30, purposes: ["recover"], hurricane_impact: true });
+    assert.equal(r.best_match.id, "m5_recovery");
+  });
+});
+
+test("every hard rule has a label, so 'Why it may fit' always has reasons", () => {
+  for (const p of settings.programmes) {
+    for (const c of p.eligibility ?? []) {
+      if (!c.soft) assert.ok(c.label, `${p.id}: ${c.field} ${c.op} has no label`);
+    }
+  }
+});

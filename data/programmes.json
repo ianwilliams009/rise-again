@@ -426,7 +426,8 @@
             "refinance",
             "working_capital",
             "equipment"
-          ]
+          ],
+          "label": "For recovery, a loan, operating costs or equipment"
         },
         {
           "field": "sector",
@@ -451,7 +452,7 @@
         },
         {
           "field": "amount_min",
-          "op": "lte",
+          "op": "lt",
           "value": 50000000,
           "label": "Up to J$50 million"
         }
@@ -491,7 +492,7 @@
     {
       "id": "orbit",
       "name": "ORBIT Loan",
-      "plain_summary": "A lower-rate loan, mainly for equipment, for businesses in four priority sectors.",
+      "plain_summary": "A lower-rate loan, mainly for equipment, for businesses in DBJ priority growth sectors.",
       "type": "loan",
       "terms": {
         "max_loan_jmd": 30000000,
@@ -551,7 +552,7 @@
         },
         {
           "field": "amount_min",
-          "op": "lte",
+          "op": "lt",
           "value": 30000000,
           "label": "Up to J$30 million"
         }
@@ -648,7 +649,7 @@
         },
         {
           "field": "amount_min",
-          "op": "lte",
+          "op": "lt",
           "value": 30000000
         }
       ],
@@ -706,7 +707,8 @@
             "equipment",
             "expand",
             "working_capital"
-          ]
+          ],
+          "label": "For equipment, growth or operating costs"
         },
         {
           "field": "purposes",
@@ -772,7 +774,8 @@
           "value": [
             "agriculture",
             "food_agro"
-          ]
+          ],
+          "label": "Farming or food processing"
         },
         {
           "field": "purposes",
@@ -782,11 +785,12 @@
             "expand",
             "working_capital",
             "recover"
-          ]
+          ],
+          "label": "For equipment, growth, operating costs or recovery"
         },
         {
           "field": "amount_min",
-          "op": "lte",
+          "op": "lt",
           "value": 40000000,
           "label": "Up to J$40 million"
         }
@@ -833,7 +837,8 @@
           "op": "in",
           "value": [
             "trades"
-          ]
+          ],
+          "label": "Skilled trade"
         },
         {
           "field": "purposes",
@@ -842,7 +847,8 @@
             "tools",
             "equipment",
             "recover"
-          ]
+          ],
+          "label": "For tools or equipment"
         },
         {
           "field": "amount_max",
@@ -888,7 +894,8 @@
           "op": "any_in",
           "value": [
             "skills"
-          ]
+          ],
+          "label": "Help with records or a business plan"
         }
       ],
       "rules_reference": {
@@ -1330,7 +1337,8 @@
     "Null answers (Not sure yet, Prefer not to say) must not cause an error or a no-match.",
     "personal_data features are all disabled by default. The finder must work fully with them off.",
     "Time-in-business rules use months_trading (from trading_time), not time since registration.",
-    "Unregistered users get the Get formal checklist plus a provisional result. Never a dead end."
+    "Unregistered users get the Get formal checklist plus a provisional result. Never a dead end.",
+    "Loan caps use amount_min lt cap. Amount bands share their edges, so a band that starts at the cap (Over J$30 million) means more than the cap, while one that ends at it (J$10 million to J$30 million) fits."
   ],
   "personal_data": {
     "principle": "No personal details are needed to get a result. Nothing is asked before the result screen.",
@@ -1550,7 +1558,7 @@
     "null_rule": "If the answer is null (Not sure yet, Prefer not to say), the condition passes.",
     "steps": [
       "1. For each programme, evaluate every condition in eligibility. All pass = match. Fail only on 'soft' conditions = possible match (show with the failed item as 'check this with the lender').",
-      "2. Sort matches by priority (lowest number first). First = best match, second = runner-up.",
+      "2. Sort matches: full matches before possible matches, then by priority (lowest number first). First = best match, second = runner-up.",
       "3. If registered is false: show get_formal above the results, then run step 1 again with registered treated as true, and head those results 'What may fit once these are in place'.",
       "4. Attach add_ons, also_available and routing whose 'when' passes.",
       "5. No matches: show the first no_match_paths entry whose 'when' passes."

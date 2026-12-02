@@ -87,12 +87,16 @@ function matchableProgrammes(settings) {
   return settings.programmes.filter((p) => Array.isArray(p.eligibility) && p.role !== "add_on");
 }
 
-/** Steps 1 and 2: assess every programme and sort by priority (lowest first). */
+/**
+ * Steps 1 and 2: assess every programme; full matches before possible ones
+ * (a soft condition failed), then by priority (lowest first).
+ */
 export function findMatches(settings, answers) {
+  const possible = (m) => (m.status === "possible" ? 1 : 0);
   return matchableProgrammes(settings)
     .map((p) => assessProgramme(p, answers))
     .filter(Boolean)
-    .sort((a, b) => (a.priority ?? Infinity) - (b.priority ?? Infinity));
+    .sort((a, b) => possible(a) - possible(b) || (a.priority ?? Infinity) - (b.priority ?? Infinity));
 }
 
 // ---------------------------------------------------------------------------
