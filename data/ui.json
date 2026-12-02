@@ -1,11 +1,11 @@
 {
   "meta": {
-    "purpose": "Interface text for Rise and Thrive: buttons, headings and status messages that are the same in every country. Programme, question and result text lives in the country settings file (data/programmes.json).",
+    "purpose": "Interface text for Rise & Thrive: buttons, headings and status messages that are the same in every country. Programme, question and result text lives in the country settings file (data/programmes.json).",
     "translate": "Each value may be a string (English) or an object keyed by language code, e.g. {\"en\": \"Back\", \"ht\": \"Retounen\"}. Keep {placeholders} as they are.",
     "wording": "Say 'you may be eligible'. Never 'you qualify' or 'approved'. A lender makes every credit decision."
   },
   "strings": {
-    "app_name": "Rise and Thrive",
+    "app_name": "Rise & Thrive",
     "currency_symbol": "J$",
     "number_locale": "en-JM",
     "amount_millions": "{symbol}{n} million",
@@ -86,7 +86,7 @@
     "get_formal_progress": "{done} of {total} done",
     "no_match_heading": "Next steps",
     "no_match_contact": "Contact DBJ",
-    "share_text_intro": "My Rise and Thrive result:",
+    "share_text_intro": "My Rise & Thrive result:",
     "share_text_reminder": "This is a guide, not an approval.",
     "network_offline": "You are offline. The finder still works, and nothing is lost.",
     "network_back_online": "Back online.",

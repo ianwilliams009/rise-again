@@ -1,4 +1,4 @@
-// Rise and Thrive service worker: makes the finder work offline once loaded.
+// Rise & Thrive service worker: makes the finder work offline once loaded.
 //
 // Strategy: stale-while-revalidate for this site's own files.
 //  - Install: download every file in PRECACHE, so the whole finder works

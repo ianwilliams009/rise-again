@@ -1,4 +1,4 @@
-# Rise and Thrive
+# Rise & Thrive
 
 A phone-first finder that helps Jamaican micro and small business owners see which DBJ financing programmes they may be eligible for, and where to go next. Six tap-only questions, about two minutes, no name needed.
 

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Rise and Thrive settings (Jamaica)",
+    "title": "Rise & Thrive settings (Jamaica)",
     "country": "JM",
     "currency": "JMD",
     "compiled": "2026-12-02",
@@ -15,10 +15,12 @@
         "About two minutes.",
         "No name needed.",
         "Just tap. No typing.",
+        "Zero-rated on all service providers.",
         "Works offline once loaded."
       ],
       "start_note": "Your answers are not saved or sent anywhere.",
-      "button": "Start"
+      "button": "Start",
+      "note": "Concept: zero-rating is shown as agreed for the concept. Confirm the arrangement with each provider before public launch."
     },
     "landing": {
       "dbj": {
@@ -59,7 +61,7 @@
       "draft_note": "Programme details come from public DBJ sources gathered on 2 December 2026 and are still to be confirmed with DBJ."
     },
     "materials_note": "Use 8% fixed for M5 in all materials, stated as applying to the Refinance and Reboot tracks. No rate is published for Rebuild.",
-    "product_name": "Rise and Thrive",
+    "product_name": "Rise & Thrive",
     "schema_version": 1,
     "file_per_country": "jm.json pattern: one settings file per country; no country rules in code.",
     "tagline": "Rise and thrive after Hurricane Melissa."
@@ -1344,7 +1346,7 @@
     "email_draft": {
       "subject": "Enquiry about the DBJ {programme}",
       "greeting": "Hello {lender},",
-      "intro": "I am asking about the DBJ {programme}. The Rise and Thrive guide says I may be eligible, and I would like to know how to apply.",
+      "intro": "I am asking about the DBJ {programme}. The Rise & Thrive guide says I may be eligible, and I would like to know how to apply.",
       "about_heading": "About my business:",
       "fields": {
         "sector": "Type of business",
@@ -1574,7 +1576,7 @@
         "subject": "Help to get my business registered",
         "greeting": "Hello {org},",
         "intro": "I run a small business that is not registered yet. I would like help to get formal so I can apply for DBJ financing.",
-        "programmes_line": "The Rise and Thrive guide says I may be eligible for {programmes} once my business is registered.",
+        "programmes_line": "The Rise & Thrive guide says I may be eligible for {programmes} once my business is registered.",
         "about_heading": "About my business:",
         "fields": {
           "sector": "Type of business",

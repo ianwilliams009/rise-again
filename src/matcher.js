@@ -1,4 +1,4 @@
-// Deterministic matcher for Rise and Thrive.
+// Deterministic matcher for Rise & Thrive.
 //
 // Every programme, rule, threshold and message comes from the settings file
 // (data/programmes.json). This file only knows how to evaluate conditions and

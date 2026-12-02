@@ -22,7 +22,7 @@ export function homeScreen(ctx) {
 
   const hero = h("section", { class: "hero" },
     h("div", { class: "hero-brand" },
-      h("img", { src: "icon.svg", alt: "", width: 40, height: 40 }),
+      h("img", { src: "icon.svg", alt: "", width: 58, height: 58 }),
       h("span", {}, tr.ui("app_name")),
       l.dbj
         ? h("img", { class: "hero-dbj", src: l.dbj.logo, alt: tr.text(l.dbj.logo_alt), title: tr.text(l.dbj.text), width: 52, height: 52 })

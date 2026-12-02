@@ -1,4 +1,4 @@
-// Text helpers for Rise and Thrive.
+// Text helpers for Rise & Thrive.
 //
 // Any user-facing text field may be a plain string (English) or an object
 // keyed by language code, e.g. {"en": "Start", "ht": "Kòmanse"}

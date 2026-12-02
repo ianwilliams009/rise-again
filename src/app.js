@@ -1,4 +1,4 @@
-// Rise and Thrive app: splash, home screen, one question per screen, then the result.
+// Rise & Thrive app: splash, home screen, one question per screen, then the result.
 // All text and rules come from data/programmes.json and data/ui.json.
 // Answers live in memory only: nothing is stored or sent anywhere.
 
