@@ -11,12 +11,13 @@
     "welcome": {
       "heading": "Find financing to start, recover, rebuild and grow your business.",
       "points": [
-        "Six quick questions. Just tap.",
+        "Six short questions.",
         "About two minutes.",
         "No name needed.",
-        "Your answers stay on your phone. Nothing is saved.",
+        "Just tap. No typing.",
         "Works offline once loaded."
       ],
+      "start_note": "Your answers are not saved or sent anywhere.",
       "button": "Start"
     },
     "landing": {

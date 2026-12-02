@@ -23,24 +23,22 @@ export function homeScreen(ctx) {
   const hero = h("section", { class: "hero" },
     h("div", { class: "hero-brand" },
       h("img", { src: "icon.svg", alt: "", width: 40, height: 40 }),
-      h("span", {}, tr.ui("app_name"))),
+      h("span", {}, tr.ui("app_name")),
+      l.dbj
+        ? h("img", { class: "hero-dbj", src: l.dbj.logo, alt: tr.text(l.dbj.logo_alt), title: tr.text(l.dbj.text), width: 52, height: 52 })
+        : null),
     meta.tagline ? h("p", { class: "hero-tagline" }, tr.text(meta.tagline)) : null,
     h("h1", {}, tr.text(w.heading)),
     w.body ? h("p", { class: "hero-body" }, tr.text(w.body)) : null,
     (w.points ?? []).length
       ? h("ul", { class: "facts" }, w.points.map((f) => h("li", {}, tr.text(f))))
       : null,
+    w.start_note ? h("p", { class: "start-note" }, tr.text(w.start_note)) : null,
     heroStart,
     installButton(ctx),
   );
 
   const parts = [hero];
-
-  if (l.dbj) {
-    parts.push(h("section", { class: "dbj-strip" },
-      h("img", { src: l.dbj.logo, alt: tr.text(l.dbj.logo_alt), width: 72, height: 72 }),
-      h("p", { class: "small" }, tr.text(l.dbj.text))));
-  }
 
   if (l.hurricane) {
     parts.push(h("section", { class: "callout" },

@@ -379,14 +379,11 @@ main.home { max-width: none; padding: 0; display: block; }
 .splash-dbj img { background: #fff; border-radius: 14px; padding: 6px; box-sizing: content-box; }
 @keyframes fade-in { to { opacity: 0.95; } }
 
-.dbj-strip {
-  display: flex; align-items: center; gap: 14px; margin-top: 20px;
+.hero-dbj {
+  margin-left: auto; flex: none; background: #fff; border-radius: 12px; padding: 3px; box-sizing: content-box;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
 }
-.dbj-strip img {
-  flex: none; background: #fff; border-radius: 12px; padding: 4px; box-sizing: content-box;
-  border: 1px solid var(--line);
-}
-.dbj-strip p { margin: 0; color: var(--muted); }
+.start-note { font-size: 0.9rem; opacity: 0.85; margin: 0 0 10px; text-align: center; }
 
 @media (prefers-reduced-motion: reduce) {
   .splash-dbj { animation: none; opacity: 0.95; }
