@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Phone-first finder for DBJ financing programmes. All programme rules live in data/programmes.json.",
   "scripts": {
+    "start": "node scripts/serve.js",
     "test": "node --test"
   }
 }

@@ -5,8 +5,10 @@ A phone-first finder that helps Jamaican micro and small business owners see whi
 Key files:
 - `data/programmes.json`: every programme, rule, question, partner and piece of result text. It is the single source of truth.
 - `data/ui.json`: interface text (buttons, headings, status messages) that is the same in every country.
-- `src/matcher.js`: the deterministic matcher. `src/t.js`: text helpers (`t`, `createTranslator`, `formatJMD`).
+- `index.html`, `styles.css`, `src/app.js`: the app. Plain HTML, CSS and JavaScript modules, no framework and no build step.
+- `src/matcher.js`: the deterministic matcher. `src/answers.js`: turns tapped options into matcher answers, using each question's `answer_field`, `sets` and `default_sets`. `src/t.js`: text helpers (`t`, `createTranslator`, `formatJMD`).
 - `tests/`: run with `npm test` (Node's built-in runner, no dependencies).
+- `npm start`: local server on http://localhost:8080 (`scripts/serve.js`).
 - `docs/brief.md`: the project brief (not yet added).
 
 ## Rules

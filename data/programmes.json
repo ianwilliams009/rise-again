@@ -62,6 +62,7 @@
   "questions": [
     {
       "id": "purpose",
+      "answer_field": "purposes",
       "text": "What do you need financing for?",
       "help": "Select all that apply.",
       "multi_select": true,

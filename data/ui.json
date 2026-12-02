@@ -13,6 +13,7 @@
     "nav_back": "Back",
     "nav_continue": "Continue",
     "nav_skip": "Skip",
+    "nav_start_again": "Start again",
     "nav_progress": "Question {n} of {total}",
     "nav_progress_label": "Progress",
 
