@@ -236,3 +236,13 @@ test("every hard rule has a label, so 'Why it may fit' always has reasons", () =
     }
   }
 });
+
+test("a provisional result never lists 'Registered business' as a reason it fits", () => {
+  const r = match(settings, settings.test_cases.find((t) => t.id === "unregistered_vendor").answers);
+  assert.equal(r.provisional, true);
+  assert.ok(!r.best_match.met.includes("Registered business"), r.best_match.met.join(" / "));
+  assert.ok(r.best_match.met.includes("Affected by Hurricane Melissa"));
+  // A registered person still sees it.
+  const reg = match(settings, settings.test_cases.find((t) => t.id === "marcia").answers);
+  assert.ok(reg.best_match.met.includes("Registered business"));
+});

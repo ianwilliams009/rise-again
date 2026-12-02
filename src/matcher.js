@@ -216,6 +216,13 @@ export function match(settings, answers) {
     // Mark which results only fit once registered, and which fit already.
     const nowIds = new Set(findMatches(settings, answers).map((m) => m.id));
     for (const m of matches) m.needs_registration = !nowIds.has(m.id);
+    // The provisional run assumed registration, so a met condition on a field
+    // Get formal checks ("Registered business") is not a reason it fits yet.
+    const formalFields = new Set((settings.get_formal?.when ?? []).map((c) => c.field));
+    const assumed = new Set(
+      matchableProgrammes(settings).flatMap((p) => (p.eligibility ?? []).filter((c) => formalFields.has(c.field) && c.label).map((c) => c.label)),
+    );
+    for (const m of matches) m.met = m.met.filter((label) => !assumed.has(label));
   }
 
   const [best = null, runnerUp = null, ...others] = matches;
