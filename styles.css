@@ -408,3 +408,7 @@ details.card > summary ~ * { animation: fade 0.25s ease; }
   .option:active, .primary:active, .secondary:active, .email-link:active { transform: none; }
   .start-bar, .sheet[open], .sheet[open]::backdrop, details.card > summary ~ * { animation: none; }
 }
+
+/* Concept: lender test addresses */
+.tag.test { background: var(--note-bg); border: 1px solid var(--note-line); }
+.test-note { background: var(--note-bg); border-left: 4px solid var(--note-line); padding: 8px 12px; border-radius: 8px; }

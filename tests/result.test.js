@@ -150,10 +150,9 @@ describe("email a lender", () => {
     assert.match(d.body, /\nName: \nPhone: \n/);
   });
 
-  test("To is blank until DBJ confirms the lender's address", async () => {
+  test("To is blank when a lender has no address", async () => {
     const { emailDraft, mailtoLink } = await import("../src/result.js");
-    assert.equal(partner.email, null);
-    const d = emailDraft(settings, { result, selections, partner, tr });
+    const d = emailDraft(settings, { result, selections, partner: { ...partner, email: null }, tr });
     assert.match(mailtoLink(d), /^mailto:\?subject=Enquiry%20about/);
     const withAddress = emailDraft(settings, { result, selections, partner: { ...partner, email: "loans@example.com" }, tr });
     assert.match(mailtoLink(withAddress), /^mailto:loans@example\.com\?subject=/);
@@ -168,6 +167,16 @@ describe("email a lender", () => {
 
   test("every lender has an email slot", () => {
     for (const p of settings.partners.list) assert.ok("email" in p, p.id);
+  });
+
+  test("concept test addresses are dbjreferral@ and flagged as tests", async () => {
+    const { emailDraft, mailtoLink } = await import("../src/result.js");
+    for (const p of settings.partners.list.filter((x) => x.email)) {
+      assert.match(p.email, /^dbjreferral@[a-z0-9-]+(\.[a-z0-9-]+)+$/, p.id);
+      assert.equal(p.email_is_test, true, `${p.id} has an address but is not flagged as a test`);
+    }
+    const d = emailDraft(settings, { result, selections, partner, tr });
+    assert.match(mailtoLink(d), /^mailto:dbjreferral@cwjcu\.com\?subject=/);
   });
 });
 

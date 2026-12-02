@@ -29,49 +29,123 @@ const state = {
 };
 
 // ---------------------------------------------------------------------------
-// Screen transitions. Forward slides in from the right, Back from the left;
-// home and result fade up. Only when the screen changes, not when an answer
-// is ticked. Off when the phone asks for reduced motion.
+// Screen transitions. The old screen slides out, then the new one slides in:
+// forward moves left (new screen from the right), Back moves right; home and
+// result fade. Only when the screen changes, not when an answer is ticked.
+// Taps are blocked while a screen is leaving, so a quick double tap cannot
+// answer the next question by accident. Off when the phone asks for reduced
+// motion: the screen just swaps.
 // ---------------------------------------------------------------------------
+
+const MOTION = {
+  outMs: 200, // old screen leaves
+  inMs: 460, // new question arrives
+  fadeInMs: 520, // home and result arrive
+  slidePx: 56,
+  cardMs: 480, // each result card
+  cardGapMs: 90, // delay between result cards
+};
+const EASE_IN = "cubic-bezier(.4,0,1,1)";
+const EASE_OUT = "cubic-bezier(.16,.84,.3,1)";
 
 let direction = "forward"; // "forward" | "back" | "fade"
 let lastScreen = null;
-let running = []; // animations started by animateIn()
+let running = []; // animations started here
+let pending = null; // a screen waiting for the old one to leave
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const EASE = "cubic-bezier(.2,.8,.2,1)";
+const canAnimate = () => !reduceMotion.matches && typeof app.animate === "function";
 
-function animateIn() {
-  if (reduceMotion.matches || typeof app.animate !== "function") return;
-  // A quick tapper can outrun an animation: stop the old ones first.
+// While a screen is leaving, ignore every tap on it (belt and braces with inert).
+app.addEventListener("click", (e) => {
+  if (app.inert) { e.preventDefault(); e.stopImmediatePropagation(); }
+}, true);
+
+function stopRunning() {
   running.forEach((anim) => anim.cancel());
   running = [];
-  const fade = direction === "fade" || state.screen !== "question";
-  const from = fade ? "translateY(12px)" : `translateX(${direction === "back" ? -28 : 28}px)`;
-  running.push(app.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: "none" }],
-    { duration: fade ? 320 : 260, easing: EASE }));
-  // Result: let the cards arrive one after another.
-  if (state.screen === "result") {
-    [...app.children].slice(0, 10).forEach((el, i) => {
-      running.push(el.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }],
-        { duration: 360, delay: 60 + i * 55, easing: EASE, fill: "backwards" }));
-    });
-  }
 }
 
+/** How the old screen leaves and the new one arrives, for this move. */
+function moves(toScreen) {
+  const fade = direction === "fade" || toScreen !== "question" || lastScreen?.startsWith("welcome") || lastScreen?.startsWith("result");
+  if (fade) {
+    return {
+      out: [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(-8px)" }],
+      in: [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }],
+      inMs: MOTION.fadeInMs,
+    };
+  }
+  const sign = direction === "back" ? 1 : -1; // forward: old goes left, new comes from the right
+  const d = MOTION.slidePx;
+  return {
+    out: [{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateX(${sign * d}px)` }],
+    in: [{ opacity: 0, transform: `translateX(${-sign * d}px)` }, { opacity: 1, transform: "none" }],
+    inMs: MOTION.inMs,
+  };
+}
+
+/**
+ * Put nodes on screen. Returns a promise that settles once they are in place
+ * (straight away when there is no transition), for code that needs the new
+ * screen in the page, such as the home screen's start bar.
+ */
 function show(...nodes) {
-  app.classList.toggle("home", state.screen === "welcome");
-  app.replaceChildren(...nodes);
   const screenKey = `${state.screen}:${state.index}:${state.subOpen}`;
-  if (screenKey !== lastScreen && lastScreen !== null) animateIn();
+  const changed = screenKey !== lastScreen;
+  const animate = changed && lastScreen !== null && canAnimate() && app.childElementCount > 0;
+  const m = animate ? moves(state.screen) : null;
+  const toScreen = state.screen;
   lastScreen = screenKey;
   direction = "forward";
-  // Move focus to the heading so screen readers announce the new screen.
-  const heading = app.querySelector("h1, h2");
-  if (heading) {
-    heading.setAttribute("tabindex", "-1");
-    heading.focus({ preventScroll: true });
+
+  if (pending) pending.cancel();
+  stopRunning();
+
+  const place = () => {
+    app.classList.toggle("home", toScreen === "welcome");
+    app.replaceChildren(...nodes);
+    if (changed) {
+      // Move focus to the heading so screen readers announce the new screen.
+      const heading = app.querySelector("h1, h2");
+      if (heading) {
+        heading.setAttribute("tabindex", "-1");
+        heading.focus({ preventScroll: true });
+      }
+      window.scrollTo(0, 0);
+    }
+  };
+
+  if (!animate) {
+    place();
+    return Promise.resolve();
   }
-  window.scrollTo(0, 0);
+
+  // Old screen leaves; taps are ignored until the new one has arrived.
+  app.inert = true;
+  const out = app.animate(m.out, { duration: MOTION.outMs, easing: EASE_IN, fill: "forwards" });
+  running.push(out);
+  return new Promise((resolve) => {
+    let cancelled = false;
+    pending = { cancel: () => { cancelled = true; app.inert = false; resolve(); } };
+    // If the phone pauses animations (app in the background), swap anyway.
+    const safety = new Promise((r) => setTimeout(r, MOTION.outMs + 250));
+    Promise.race([out.finished.catch(() => null), safety]).then(() => {
+      if (cancelled || pending === null) return;
+      pending = null;
+      out.cancel();
+      place();
+      running.push(app.animate(m.in, { duration: m.inMs, easing: EASE_OUT }));
+      if (toScreen === "result") {
+        // Let the result cards arrive one after another.
+        [...app.children].slice(0, 10).forEach((el, i) => {
+          running.push(el.animate([{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }],
+            { duration: MOTION.cardMs, delay: 120 + i * MOTION.cardGapMs, easing: EASE_OUT, fill: "backwards" }));
+        });
+      }
+      app.inert = false;
+      resolve();
+    });
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -137,8 +211,7 @@ function render() {
 // The home screen (landing page): see src/home-view.js.
 function renderWelcome() {
   const home = homeScreen({ settings, tr, onStart: () => go("question", 0), install });
-  show(...home.nodes);
-  home.mount();
+  show(...home.nodes).then(home.mount);
 }
 
 function renderQuestion() {

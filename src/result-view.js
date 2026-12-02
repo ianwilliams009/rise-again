@@ -244,11 +244,16 @@ function lenderGroups(ctx) {
   const groups = partnersFor(settings, r.best_match.id, { kindOrder: r.partner_kind_order, parish: state.parish });
   const out = [];
   const emailOf = Object.fromEntries((settings.partners?.list ?? []).map((p) => [p.id, p.email ?? null]));
+  // Concept only: addresses marked email_is_test are labelled so nobody mistakes them for real ones.
+  const testEmail = new Set((settings.partners?.list ?? []).filter((p) => p.email && p.email_is_test).map((p) => p.id));
   if (state.parish && !groups.some((g) => g.partners.some((p) => p.local))) {
     out.push(h("p", { class: "small muted" }, tr.ui("where_no_lenders")));
   }
   if (groups.length) {
     out.push(h("p", { class: "small muted" }, tr.ui("where_email_note")));
+    if (groups.some((g) => g.partners.some((p) => testEmail.has(p.id)))) {
+      out.push(h("p", { class: "small test-note" }, tr.ui("where_test_email_note")));
+    }
     const summary = contactSummary(ctx);
     if (summary) out.push(summary);
   }
@@ -265,7 +270,8 @@ function lenderGroups(ctx) {
           h("span", { class: "lender-name" },
             p.name,
             p.local ? h("span", { class: "tag" }, tr.ui("where_local")) : null,
-            p.confirmed ? h("span", { class: "tag" }, tr.ui("where_listed")) : null),
+            p.confirmed ? h("span", { class: "tag" }, tr.ui("where_listed")) : null,
+            testEmail.has(p.id) ? h("span", { class: "tag test" }, tr.ui("where_test_email")) : null),
           h("a", {
             class: "email-link",
             href: mailtoLink(draft),

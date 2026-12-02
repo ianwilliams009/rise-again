@@ -105,6 +105,8 @@
     "support_whatsapp": "WhatsApp",
     "support_email_label": "Email {org}",
     "support_whatsapp_label": "Send to {org} on WhatsApp",
-    "support_website": "Website"
+    "support_website": "Website",
+    "where_test_email": "Test address",
+    "where_test_email_note": "Concept only: lender addresses are test addresses and do not reach the lender yet."
   }
 }
