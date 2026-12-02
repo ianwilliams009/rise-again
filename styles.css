@@ -247,18 +247,18 @@ a.primary { display: flex; align-items: center; justify-content: center; text-de
   position: absolute; inset: 0; width: 112px; height: 112px; border-radius: 26px;
   box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
 }
-.splash-storm { overflow: hidden; background: #0a3540; animation: storm-out 0.7s 1.6s ease-in forwards; }
-.splash-storm img { display: block; width: 100%; height: 100%; object-fit: cover; animation: storm-zoom 2.4s ease-out both; }
-.splash-logo { opacity: 0; animation: logo-in 0.7s 1.6s cubic-bezier(.2,.8,.2,1) forwards; }
-.splash-sun { transform-origin: 256px 336px; animation: sun-rise 1.8s 1.9s cubic-bezier(.2,.8,.2,1) both; }
-.splash-arrow { stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 1.4s 2.5s ease-out forwards; }
+.splash-storm { overflow: hidden; background: #0a3540; animation: storm-out 0.9s 7s ease-in forwards; }
+.splash-storm img { display: block; width: 100%; height: 100%; object-fit: cover; animation: storm-zoom 7.4s ease-in-out both; }
+.splash-logo { opacity: 0; animation: logo-in 0.8s 7.1s cubic-bezier(.2,.8,.2,1) forwards; }
+.splash-sun { transform-origin: 256px 336px; animation: sun-rise 1.8s 7.4s cubic-bezier(.2,.8,.2,1) both; }
+.splash-arrow { stroke-dasharray: 400; stroke-dashoffset: 400; animation: draw 1.4s 8s ease-out forwards; }
 /* Words: the storm caption first, then the name in the same place. */
 .splash-words { display: grid; text-align: center; }
 .splash-words > div { grid-area: 1 / 1; }
-.splash-storm-caption { animation: storm-out 0.6s 1.5s ease-in forwards; }
+.splash-storm-caption { animation: storm-out 0.8s 6.9s ease-in forwards; }
 .splash-storm-caption small { opacity: 0.75; font-size: 0.75em; }
-.splash-brand { opacity: 0; animation: appear 0.7s 2s ease-out forwards; }
-@keyframes storm-zoom { from { transform: scale(1); filter: saturate(0.85); } to { transform: scale(1.18); filter: saturate(0.6); } }
+.splash-brand { opacity: 0; animation: appear 0.8s 7.5s ease-out forwards; }
+@keyframes storm-zoom { from { transform: scale(1); filter: saturate(0.85); } to { transform: scale(1.12); filter: saturate(0.7); } }
 @keyframes storm-out { to { opacity: 0; transform: scale(0.94); } }
 @keyframes logo-in { from { opacity: 0; transform: scale(0.86); } to { opacity: 1; transform: none; } }
 @keyframes appear { to { opacity: 1; } }

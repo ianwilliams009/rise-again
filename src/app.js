@@ -358,7 +358,7 @@ async function start() {
 // First open: storm scene, dissolve, sunrise and arrow. Later opens: the short
 // logo animation only (index.html adds .splash-short; see styles.css).
 const SPLASH_SHORT = document.documentElement.classList.contains("splash-short");
-const SPLASH_MIN_MS = SPLASH_SHORT ? 2200 : 4200;
+const SPLASH_MIN_MS = SPLASH_SHORT ? 2200 : 9800;
 const INTRO_KEY = "rt-intro-seen";
 
 function hideSplash() {
