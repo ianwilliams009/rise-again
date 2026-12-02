@@ -1,7 +1,7 @@
 {
-  "name": "Build Back",
-  "short_name": "Build Back",
-  "description": "Find DBJ financing your business may be eligible for.",
+  "name": "Rise and Thrive",
+  "short_name": "Rise & Thrive",
+  "description": "Find financing your business may be eligible for, and the right lender to ask.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

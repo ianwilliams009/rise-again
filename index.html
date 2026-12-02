@@ -4,16 +4,39 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b5d3b">
-  <title>Build Back</title>
+  <meta name="description" content="Find financing your business may be eligible for, and the right lender to ask.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Rise &amp; Thrive">
+  <title>Rise and Thrive</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
 </head>
 <body>
+  <!-- Splash: plain HTML so it shows the instant the app opens, before any
+       script or data has loaded. src/app.js fades it out once the home
+       screen is ready. It must show before data/ui.json arrives, so its
+       words live here. -->
+  <div id="splash" class="splash" role="img" aria-label="Rise and Thrive">
+    <svg class="splash-logo" viewBox="0 0 512 512" aria-hidden="true">
+      <rect width="512" height="512" rx="112" fill="#0e6b45"/>
+      <g class="splash-sun"><path d="M136 336a120 120 0 0 1 240 0z" fill="#f2c94c"/></g>
+      <rect x="88" y="326" width="336" height="22" rx="11" fill="#fff"/>
+      <rect x="168" y="378" width="176" height="14" rx="7" fill="#f2c94c" opacity=".55"/>
+      <rect x="212" y="410" width="88" height="12" rx="6" fill="#f2c94c" opacity=".35"/>
+      <path class="splash-arrow" d="M150 290l70-62 46 34 92-104" fill="none" stroke="#fff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="splash-arrow" d="M300 154h62v62" fill="none" stroke="#fff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <p class="splash-name">Rise and Thrive</p>
+    <p class="splash-tagline">Find financing to rebuild and grow</p>
+    <span class="splash-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+  </div>
+
   <main id="app" aria-live="polite">
     <p class="loading">Loading…</p>
   </main>
-  <noscript><p class="loading">Please turn on JavaScript to use Build Back.</p></noscript>
+  <noscript><p class="loading">Please turn on JavaScript to use Rise and Thrive.</p></noscript>
   <script type="module" src="src/app.js"></script>
 </body>
 </html>

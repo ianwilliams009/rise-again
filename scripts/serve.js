@@ -35,4 +35,4 @@ createServer(async (req, res) => {
   } catch {
     res.writeHead(404).end("Not found");
   }
-}).listen(port, () => console.log(`Build Back on http://localhost:${port}`));
+}).listen(port, () => console.log(`Rise and Thrive on http://localhost:${port}`));

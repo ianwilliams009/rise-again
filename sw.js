@@ -1,4 +1,4 @@
-// Build Back service worker: makes the finder work offline once loaded.
+// Rise and Thrive service worker: makes the finder work offline once loaded.
 //
 // Strategy: stale-while-revalidate for this site's own files.
 //  - Install: download every file in PRECACHE, so the whole finder works
@@ -14,7 +14,7 @@
 // Nothing personal ever passes through here: the app sends no requests with
 // answers, names or numbers.
 
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = `build-back-${VERSION}`;
 
 const PRECACHE = [
@@ -26,6 +26,7 @@ const PRECACHE = [
   "src/app.js",
   "src/answers.js",
   "src/dom.js",
+  "src/home-view.js",
   "src/matcher.js",
   "src/result.js",
   "src/result-view.js",

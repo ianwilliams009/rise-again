@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Build Back settings (Jamaica)",
+    "title": "Rise and Thrive settings (Jamaica)",
     "country": "JM",
     "currency": "JMD",
     "compiled": "2026-12-02",
@@ -13,10 +13,48 @@
       "body": "Six short questions. About two minutes. No name needed. Your answers are not saved unless you ask us to pass them on.",
       "button": "Start"
     },
+    "landing": {
+      "facts": [
+        "About two minutes",
+        "No name needed",
+        "Works offline"
+      ],
+      "hurricane": {
+        "heading": "Hit by Hurricane Melissa?",
+        "body": "Recovery loans and a government grant may be available. Tell us in the first question and we check those first."
+      },
+      "steps_heading": "How it works",
+      "steps": [
+        {
+          "title": "Answer six quick questions",
+          "body": "Just tap. Not sure of something? That is fine."
+        },
+        {
+          "title": "See what may fit",
+          "body": "The DBJ programmes you may be eligible for, why, and the key terms."
+        },
+        {
+          "title": "Walk into the right lender",
+          "body": "Know which lender to visit, what to ask for by name, and what to bring."
+        }
+      ],
+      "programmes_heading": "What you could find",
+      "programmes_intro": "Loans, a guarantee, a voucher and a grant for micro and small businesses.",
+      "privacy_heading": "Your answers stay with you",
+      "privacy_points": [
+        "No sign-up and no name needed.",
+        "Your answers stay on your phone and are gone when you close it.",
+        "Nothing goes to DBJ or a lender unless you send it yourself."
+      ],
+      "dbj_heading": "How DBJ financing works",
+      "cta_heading": "Ready to see what may fit?",
+      "draft_note": "Programme details come from public DBJ sources gathered on 2 December 2026 and are still to be confirmed with DBJ."
+    },
     "materials_note": "Use 8% fixed for M5 in all materials, stated as applying to the Refinance and Reboot tracks. No rate is published for Rebuild.",
-    "product_name": "Build Back",
+    "product_name": "Rise and Thrive",
     "schema_version": 1,
-    "file_per_country": "jm.json pattern: one settings file per country; no country rules in code."
+    "file_per_country": "jm.json pattern: one settings file per country; no country rules in code.",
+    "tagline": "Rise and thrive after Hurricane Melissa."
   },
   "how_it_works": {
     "summary": "DBJ does not lend directly to businesses. You apply at a partner lender, which assesses the application and draws the funds from DBJ.",
@@ -1298,7 +1336,7 @@
     "email_draft": {
       "subject": "Enquiry about the DBJ {programme}",
       "greeting": "Hello {lender},",
-      "intro": "I am asking about the DBJ {programme}. The Build Back guide says I may be eligible, and I would like to know how to apply.",
+      "intro": "I am asking about the DBJ {programme}. The Rise and Thrive guide says I may be eligible, and I would like to know how to apply.",
       "about_heading": "About my business:",
       "fields": {
         "sector": "Type of business",

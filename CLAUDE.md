@@ -1,4 +1,4 @@
-# Build Back (Rise Again)
+# Rise and Thrive
 
 A phone-first finder that helps Jamaican micro and small business owners see which DBJ financing programmes they may be eligible for, and where to go next. Six tap-only questions, about two minutes, no name needed.
 
@@ -6,7 +6,8 @@ Key files:
 - `data/programmes.json`: every programme, rule, question, partner and piece of result text. It is the single source of truth.
 - `data/ui.json`: interface text (buttons, headings, status messages) that is the same in every country.
 - `index.html`, `styles.css`, `src/app.js`: the app. Plain HTML, CSS and JavaScript modules, no framework and no build step.
-- `src/result.js`: what the result screen shows (lenders by channel, kind and parish; documents; terms; share text), as pure tested functions. `src/result-view.js`: draws it, section by section in the order of `result_screen.sections`. `src/dom.js`: the `h()` element helper.
+- `src/result.js`: what the result screen shows (lenders by channel, kind and parish; documents; terms; share text), as pure tested functions. `src/result-view.js`: draws it, section by section in the order of `result_screen.sections`. `src/home-view.js`: the home screen (landing page), built from `meta.welcome`, `meta.landing`, the programme list and `how_it_works`. `src/dom.js`: the `h()` element helper.
+- Splash screen: plain HTML in `index.html`, so it shows before any script or data loads; `src/app.js` fades it once the home screen is ready (at least 0.9 s).
 - `src/matcher.js`: the deterministic matcher. `src/answers.js`: turns tapped options into matcher answers, using each question's `answer_field`, `sets` and `default_sets`. `src/t.js`: text helpers (`t`, `createTranslator`, `formatJMD`).
 - `tests/`: run with `npm test` (Node's built-in runner, no dependencies).
 - `npm start`: local server on http://localhost:8080 (`scripts/serve.js`).
@@ -54,5 +55,5 @@ Key files:
 
 ### Language
 - English first.
-- Keep all user-facing text out of the code so it can be translated later (planned: fr, ht, es). Programme, question and result text goes in `data/programmes.json`; interface text goes in `data/ui.json`. No user-facing strings in `src/`.
+- Keep all user-facing text out of the code so it can be translated later (planned: fr, ht, es). Programme, question and result text goes in `data/programmes.json`; interface text goes in `data/ui.json`. No user-facing strings in `src/`. Two exceptions, because they must show before `data/ui.json` loads: the splash words in `index.html` and the load-failure message in `src/app.js`.
 - Any text field may be a string or an object keyed by language code. Read every field through `t()`, or through `ui()`, `text()` and `money()` from `createTranslator`.

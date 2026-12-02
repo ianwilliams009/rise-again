@@ -1,4 +1,4 @@
-// Build Back app: welcome, one question per screen, then the result.
+// Rise and Thrive app: splash, home screen, one question per screen, then the result.
 // All text and rules come from data/programmes.json and data/ui.json.
 // Answers live in memory only: nothing is stored or sent anywhere.
 
@@ -7,6 +7,7 @@ import { createTranslator } from "./t.js";
 import { buildAnswers, toggleMulti, isAnswered, isExclusive } from "./answers.js";
 import { h } from "./dom.js";
 import { resultScreen } from "./result-view.js";
+import { homeScreen } from "./home-view.js";
 
 const app = document.getElementById("app");
 
@@ -28,6 +29,7 @@ const state = {
 };
 
 function show(...nodes) {
+  app.classList.toggle("home", state.screen === "welcome");
   app.replaceChildren(...nodes);
   // Move focus to the heading so screen readers announce the new screen.
   const heading = app.querySelector("h1, h2");
@@ -95,18 +97,11 @@ function render() {
   else renderWelcome();
 }
 
+// The home screen (landing page): see src/home-view.js.
 function renderWelcome() {
-  const w = settings.meta.welcome;
-  show(
-    h("p", { class: "muted small" }, tr.ui("app_name")),
-    h("h1", {}, tr.text(w.heading)),
-    h("p", {}, tr.text(w.body)),
-    h("div", { class: "spacer" }),
-    h("div", { class: "footer" },
-      h("button", { class: "primary", onclick: () => go("question", 0) }, tr.text(w.button)),
-      h("p", { class: "muted small", style: "margin-top:12px" }, tr.text(settings.meta.disclaimer)),
-    ),
-  );
+  const home = homeScreen({ settings, tr, onStart: () => go("question", 0), install });
+  show(...home.nodes);
+  home.mount();
 }
 
 function renderQuestion() {
@@ -231,6 +226,7 @@ async function start() {
     state.selections = {};
     go("welcome", 0, { replace: true });
     watchNetwork();
+    hideSplash();
   } catch (err) {
     console.error(err);
     // ui.json may be what failed to load, so this message cannot come from it.
@@ -238,8 +234,48 @@ async function start() {
       h("p", { class: "loading" }, "We could not load the finder. Check your signal and try again."),
       h("button", { class: "primary", onclick: start }, "Try again"),
     );
+    hideSplash();
   }
 }
+
+// ---------------------------------------------------------------------------
+// Splash and "Add to home screen"
+// ---------------------------------------------------------------------------
+
+// Keep the splash up long enough to be seen (it is drawn before any script
+// runs), then fade it. Opening again from the cache is near-instant, so the
+// minimum keeps the brand moment without slowing a weak-signal first load.
+const SPLASH_MIN_MS = 900;
+
+function hideSplash() {
+  const splash = document.getElementById("splash");
+  if (!splash || splash.classList.contains("splash-out")) return;
+  const wait = Math.max(0, SPLASH_MIN_MS - performance.now());
+  setTimeout(() => {
+    splash.classList.add("splash-out");
+    splash.addEventListener("transitionend", () => splash.remove(), { once: true });
+    setTimeout(() => splash.remove(), 600); // in case transitions are off
+  }, wait);
+}
+
+// Android Chrome offers to install the app; keep the offer so the home screen
+// can show an "Add to home screen" button. Not shown once installed.
+let installEvent = null;
+const install = {
+  available: () => Boolean(installEvent) && !matchMedia("(display-mode: standalone)").matches,
+  prompt: async () => {
+    if (!installEvent) return;
+    installEvent.prompt();
+    await installEvent.userChoice.catch(() => null);
+    installEvent = null;
+  },
+};
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  installEvent = e;
+  if (state.screen === "welcome" && settings && window.scrollY < 40) render();
+});
+window.addEventListener("appinstalled", () => { installEvent = null; });
 
 // ---------------------------------------------------------------------------
 // Offline support

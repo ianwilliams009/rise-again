@@ -1,4 +1,4 @@
-# Build Back
+# Rise and Thrive
 
 A phone-first finder that helps micro and small business owners in Jamaica see which Development Bank of Jamaica (DBJ) financing programmes they **may be eligible** for, and where to go next.
 
@@ -34,6 +34,7 @@ Plain HTML, CSS and JavaScript modules. No framework, no build step, no dependen
 | `data/ui.json` | Interface text shared by every country (buttons, headings, messages). |
 | `src/matcher.js` | Deterministic matcher. Plain code evaluates the rules in the JSON; no AI decides eligibility. |
 | `src/answers.js` | Turns tapped options into the answers the matcher reads. |
+| `src/home-view.js` | The home screen (landing page). The splash screen is plain HTML in `index.html`. |
 | `src/result.js`, `src/result-view.js` | What the result screen shows, and how it is drawn. |
 | `src/t.js` | Text and translation helpers. |
 | `src/app.js`, `index.html`, `styles.css` | The app. |

@@ -119,6 +119,9 @@ describe("text files", () => {
     ["ui", uiText.strings],
     ["welcome", settings.meta.welcome],
     ["disclaimer", settings.meta.disclaimer],
+    ["tagline", settings.meta.tagline],
+    ["landing", settings.meta.landing],
+    ["how_it_works_summary", settings.how_it_works.summary],
     ["how_it_works", settings.how_it_works.steps],
     ["questions", settings.questions.map(({ text, help, options }) => ({ text, help, options }))],
     ["programmes", settings.programmes.map(({ name, plain_summary, tracks, how_to_access }) =>
@@ -146,5 +149,17 @@ describe("text files", () => {
     for (const label of fields) {
       assert.ok(!neverAsk.includes(label.toLowerCase()), `contact field asks for ${label}`);
     }
+  });
+  test("the home screen has every piece of text it reads", () => {
+    const l = settings.meta.landing;
+    for (const key of ["steps_heading", "programmes_heading", "privacy_heading", "dbj_heading", "cta_heading"]) {
+      assert.ok(t(l[key]), `meta.landing.${key} is missing`);
+    }
+    assert.ok(l.steps.every((s) => t(s.title) && t(s.body)), "each step needs a title and body");
+    for (const key of ["landing_start_bar", "landing_install", "landing_install_note", "landing_programmes_scroll"]) {
+      assert.ok(key in uiText.strings, `ui.json is missing ${key}`);
+    }
+    const types = new Set([...settings.programmes.map((p) => p.type), "grant"]);
+    for (const type of types) assert.ok(`type_${type}` in uiText.strings, `ui.json is missing type_${type}`);
   });
 });
