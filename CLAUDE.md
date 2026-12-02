@@ -7,7 +7,7 @@ Key files:
 - `data/ui.json`: interface text (buttons, headings, status messages) that is the same in every country.
 - `index.html`, `styles.css`, `src/app.js`: the app. Plain HTML, CSS and JavaScript modules, no framework and no build step.
 - `src/result.js`: what the result screen shows (lenders by channel, kind and parish; documents; terms; share text), as pure tested functions. `src/result-view.js`: draws it, section by section in the order of `result_screen.sections`. `src/home-view.js`: the home screen (landing page), built from `meta.welcome`, `meta.landing`, the programme list and `how_it_works`. `src/dom.js`: the `h()` element helper.
-- Splash screen: plain HTML in `index.html`, so it shows before any script or data loads; `src/app.js` fades it once the home screen is ready (at least 1.8 s).
+- Splash screen: plain HTML in `index.html`, so it shows before any script or data loads; `src/app.js` fades it once the home screen is ready (at least 4.2 s: a Hurricane Melissa scene, storm.jpg, dissolves into the logo).
 - `src/matcher.js`: the deterministic matcher. `src/answers.js`: turns tapped options into matcher answers, using each question's `answer_field`, `sets` and `default_sets`. `src/t.js`: text helpers (`t`, `createTranslator`, `formatJMD`).
 - `tests/`: run with `npm test` (Node's built-in runner, no dependencies).
 - `npm start`: local server on http://localhost:8080 (`scripts/serve.js`).
@@ -38,7 +38,7 @@ Key files:
 - Unregistered users see the Get formal checklist above a provisional result. Never a dead end.
 
 ### Personal data
-- No personal data is collected. Nothing is asked before the result, and answers are not saved.
+- No personal data is collected. Nothing is asked before the result, and answers are not saved. The only thing the app stores is `rt-intro-seen` in localStorage, so the full splash intro plays on the first open only; it says nothing about the person.
 - Never ask for anything in `personal_data.never_ask` (TRN, ID number, date of birth, home address, bank details, income or credit score).
 - The features under `personal_data` (contact step, demographics, anonymous insights) stay off by default. The finder must work fully with them off.
 - Use made-up (synthetic) data only, in demos, tests and screenshots. Never store real personal data.

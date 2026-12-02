@@ -12,13 +12,23 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
+  <!-- The full storm-to-sunrise intro plays on the first open only; later
+       opens get the short logo animation. The one thing stored is this
+       marker, which says nothing about the person. Must run before the
+       splash is drawn. -->
+  <script>try{if(localStorage.getItem("rt-intro-seen"))document.documentElement.classList.add("splash-short")}catch(e){}</script>
 </head>
 <body>
   <!-- Splash: plain HTML so it shows the instant the app opens, before any
        script or data has loaded. src/app.js fades it out once the home
        screen is ready. It must show before data/ui.json arrives, so its
-       words live here. -->
+       words live here.
+       Sequence: a logo-sized Hurricane Melissa scene (storm.jpg, cut from the
+       campaign video, illustrative) slowly zooms, then dissolves into the
+       Rise & Thrive logo, whose sun rises and arrow draws. -->
   <div id="splash" class="splash" role="img" aria-label="Rise &amp; Thrive">
+    <div class="splash-stage">
+    <div class="splash-storm" aria-hidden="true"><img src="storm.jpg" alt="" width="112" height="112"></div>
     <svg class="splash-logo" viewBox="0 0 512 512" aria-hidden="true">
       <rect width="512" height="512" rx="112" fill="#0d6470"/>
       <g class="splash-sun"><path d="M136 336a120 120 0 0 1 240 0z" fill="#f2c94c"/></g>
@@ -28,8 +38,17 @@
       <path class="splash-arrow" d="M150 290l70-62 46 34 92-104" fill="none" stroke="#fff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
       <path class="splash-arrow" d="M300 154h62v62" fill="none" stroke="#fff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
-    <p class="splash-name">Rise &amp; Thrive</p>
-    <p class="splash-tagline">Find financing to rebuild and grow</p>
+    </div>
+    <div class="splash-words">
+      <div class="splash-storm-caption" aria-hidden="true">
+        <p class="splash-name">Hurricane Melissa</p>
+        <p class="splash-tagline">Homes and communities devastated <small>(illustrative scene)</small></p>
+      </div>
+      <div class="splash-brand">
+        <p class="splash-name">Rise &amp; Thrive</p>
+        <p class="splash-tagline">Find financing to rebuild and grow</p>
+      </div>
+    </div>
     <span class="splash-dots" aria-hidden="true"><i></i><i></i><i></i></span>
     <div class="splash-dbj">
       <span>A guide to financing from</span>

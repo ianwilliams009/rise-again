@@ -355,13 +355,19 @@ async function start() {
 // Keep the splash up long enough to be seen (it is drawn before any script
 // runs), then fade it. Opening again from the cache is near-instant, so the
 // minimum keeps the brand moment without slowing a weak-signal first load.
-const SPLASH_MIN_MS = 1800;
+// First open: storm scene, dissolve, sunrise and arrow. Later opens: the short
+// logo animation only (index.html adds .splash-short; see styles.css).
+const SPLASH_SHORT = document.documentElement.classList.contains("splash-short");
+const SPLASH_MIN_MS = SPLASH_SHORT ? 2200 : 4200;
+const INTRO_KEY = "rt-intro-seen";
 
 function hideSplash() {
   const splash = document.getElementById("splash");
   if (!splash || splash.classList.contains("splash-out")) return;
   const wait = Math.max(0, SPLASH_MIN_MS - performance.now());
   setTimeout(() => {
+    // Remember the full intro has played. Only this marker is stored.
+    try { localStorage.setItem(INTRO_KEY, "1"); } catch { /* storage blocked: intro plays again, harmless */ }
     splash.classList.add("splash-out");
     splash.addEventListener("transitionend", () => splash.remove(), { once: true });
     setTimeout(() => splash.remove(), 1200); // in case transitions are off
